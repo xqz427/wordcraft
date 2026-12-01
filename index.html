@@ -751,8 +751,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAB3ElEQVR4XrVVPUvDUBS9SnFy6FAyBEGxIkUCBYcM4uBiXTp0yp/QKdD8gI6pdHL0B0hw6PAW7eIvEApvKEKlQqdMDk7FQcItrzfvvTYvNjlT8hLOuffcj7dzZl9Bmdgtgzxe8AOniszFC8QLPhy+irgLFkB213VKERDs7bZXvIDkDGNRvOAAUBFS+L4lqDmIlQAABOePADCbf+SVieJQFJb6U0wXCXYRPmORbdvWXlLqbbtIZZeQsohi9p3bKADZH7kGEo6qp5uLoQ2f+mNkUTDoUhnplUIqr9GqCAbdw5sUaej3pbRoazIWSV8zihz6/a8XDSlAqjXRfWQX/WOUAcCKXZhDXcLwhTkSu1ENBNAcNE2dLNUc0wwkoGmeFXQ6LTpZaI7adaaDRm0J/b7IgJozer5XBdYOmhq4OEF2112uZWz8Tz7SDo1pBiowdmT3rGDdSGYIaMfKs4Jer5esAV4T7NPJeDoZ566BOlZJ1D8PAHAyvwBIxJC03mjWG818NdDuO15JLvQKr83AaBuuLbK66TDw9v6d1m6tPxnblGIzO1qkFU5l8MaZ9ie0xfltbbwkrrMFnt5vAZJkMRzycKmcqP8sTySkMjh29FFsg5UA3tGF4/+TbIjSBf4Av/zPOPmU3wgAAAAASUVORK5CYII=';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.3.1';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-01 18:36';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.3.2';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-01 18:44';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -2741,7 +2741,7 @@ function pinGate(onOk){
 function renderAdmin(tab){
   UI.view='admin'; UI.tab=tab;
   let tabs={overview:'Übersicht',grammar:'Grammatik',vocab:'Vokabeln',free:'Frei-Tage',shop:'Shop & Belohnungen',settings:'Einstellungen',sync:'Sync & Geräte',report:'Lernbericht',backup:'Backup & Test'};
-  if(META.role==='eltern'){ tabs={overview:'Übersicht',shop:'Shop',free:'Frei-Tage',report:'Bericht',sync:'Sync & Erinnerung'}; if(!tabs[tab]) tab='overview'; }
+  if(META.role==='eltern'&&IS_MOBILE){ tabs={overview:'Übersicht',shop:'Shop',free:'Frei-Tage',report:'Bericht',sync:'Sync & Erinnerung'}; if(!tabs[tab]) tab='overview'; }
   const open=S.shop.orders.filter(o=>o.status==='offen').length+S.rewardLog.filter(r=>r.status==='geöffnet').length;
   $('#app').innerHTML=`<div class="top"><div class="logo">${pxText('ADMIN',{s:5})}${pxText('WORDCRAFT '+APPVER,{s:2,c:'#e8f0ff'})}</div>${syncBadge()}<button class="btn" id="aBack">${META.role==='eltern'?'🔒 SPERREN':'← ZURÜCK ZU '+esc(S.player.toUpperCase())}</button></div>
     <div class="tabs">${Object.entries(tabs).map(([k,v])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${v}${k==='shop'&&open?` (${open})`:''}</button>`).join('')}</div><div id="adm"></div>`;
@@ -3723,8 +3723,8 @@ function renderPair(p){
   const role=p.r==='eltern'?'eltern':'kind';
   $('#app').innerHTML=`<div class="panel card" style="max-width:560px;margin:30px auto">${icon('chest',56)}
     <div class="mt">${pxText('GERÄT KOPPELN',{s:3})}</div>
-    <p>Dieses Gerät wird verbunden als <b>${role==='eltern'?'Eltern-Handy (Admin mit PIN)':'Felix\' Handy'}</b>.</p>
-    <div class="row center"><span>Name:</span><input id="pName" value="${role==='eltern'?'Eltern':'Handy'}" maxlength="20" style="width:160px"></div>
+    <p>Dieses Gerät wird verbunden als <b>${role==='eltern'?'Eltern-Gerät (Admin mit PIN, keine Übungen)':'Gerät von Felix'}</b>.</p>
+    <div class="row center"><span>Name:</span><input id="pName" value="${role==='eltern'?(IS_MOBILE?'Eltern':'PC Eltern'):(IS_MOBILE?'Handy':'PC')}" maxlength="20" style="width:160px"></div>
     <div class="row center mt"><button class="btn" id="pNo">ABBRECHEN</button><button class="btn green" id="pGo">KOPPELN</button></div>
     <div class="small mt2" id="pMsg"></div></div>`;
   $('#pNo').onclick=()=>{ history.replaceState(null,'',location.pathname); wcStart(); };
@@ -3769,7 +3769,7 @@ function admSync(){
       ${lk&&lk.dev!==META.deviceId?`<tr><td>Mission läuft</td><td>${esc(lk.name)} seit ${new Date(lk.since).toLocaleTimeString('de-DE').slice(0,5)}</td></tr>`:''}
       <tr><td>Speicherort</td><td class="small">Google Drive, Ordner „WordCraft“ (state.json, Tages-Sicherungen 30 Tage)</td></tr></table>
       <div class="row mt"><button class="btn green tiny" id="syGo">JETZT SYNCHRONISIEREN</button><button class="btn tiny" id="syOff">GERÄT TRENNEN</button></div></div>`;
-    if(META.role!=='eltern'||!IS_MOBILE) h+=`<div class="panel mt"><div class="label">Weitere Geräte koppeln</div>
+    if(!(META.role==='kind'&&IS_MOBILE)) h+=`<div class="panel mt"><div class="label">Weitere Geräte koppeln</div>
       <div class="formgrid"><span>Adresse der App</span><input id="apUrl" value="${esc(s.appUrl||APP_URL_DEFAULT)}" style="width:100%"></div>
       <div class="grid2 mt"><div class="center"><b>Felix' Handy</b><div class="qr mt2" id="qrKind"></div><button class="btn tiny mt2" data-cp="kind">LINK KOPIEREN</button></div>
       <div class="center"><b>Eltern-Handy</b><div class="qr mt2" id="qrPar"></div><button class="btn tiny mt2" data-cp="eltern">LINK KOPIEREN</button></div></div>
