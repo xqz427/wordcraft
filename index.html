@@ -751,8 +751,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAB3ElEQVR4XrVVPUvDUBS9SnFy6FAyBEGxIkUCBYcM4uBiXTp0yp/QKdD8gI6pdHL0B0hw6PAW7eIvEApvKEKlQqdMDk7FQcItrzfvvTYvNjlT8hLOuffcj7dzZl9Bmdgtgzxe8AOniszFC8QLPhy+irgLFkB213VKERDs7bZXvIDkDGNRvOAAUBFS+L4lqDmIlQAABOePADCbf+SVieJQFJb6U0wXCXYRPmORbdvWXlLqbbtIZZeQsohi9p3bKADZH7kGEo6qp5uLoQ2f+mNkUTDoUhnplUIqr9GqCAbdw5sUaej3pbRoazIWSV8zihz6/a8XDSlAqjXRfWQX/WOUAcCKXZhDXcLwhTkSu1ENBNAcNE2dLNUc0wwkoGmeFXQ6LTpZaI7adaaDRm0J/b7IgJozer5XBdYOmhq4OEF2112uZWz8Tz7SDo1pBiowdmT3rGDdSGYIaMfKs4Jer5esAV4T7NPJeDoZ566BOlZJ1D8PAHAyvwBIxJC03mjWG818NdDuO15JLvQKr83AaBuuLbK66TDw9v6d1m6tPxnblGIzO1qkFU5l8MaZ9ie0xfltbbwkrrMFnt5vAZJkMRzycKmcqP8sTySkMjh29FFsg5UA3tGF4/+TbIjSBf4Av/zPOPmU3wgAAAAASUVORK5CYII=';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.3';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-01 18:00';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.3.1';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-01 18:36';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -3673,7 +3673,7 @@ function homeNotices(){
 }
 function homeHook(){
   if($('#bSync')) $('#bSync').onclick=()=>{ if(SYNC.status==='choice') return pinGate(()=>renderAdmin('sync')); toast(syncStatusText(),'Synchronisation'); syncNow('click'); };
-  if($('#bUpd')) $('#bUpd').onclick=()=>location.reload();
+  if($('#bUpd')) $('#bUpd').onclick=async()=>{ try{ const r=await navigator.serviceWorker?.getRegistration(); await r?.update(); }catch(e){} location.reload(); };
 }
 
 /* ---------- Willkommen (Web-Version, noch nicht verbunden) ---------- */
@@ -3895,6 +3895,20 @@ function admReport(){
   if($('#rpDr')) $('#rpDr').onclick=async()=>{ const cur=$('#rpW').value==='cur'; try{ const r=await api('putReport',{name:`bericht-${(cur?w:p).key}.md`,text:$('#rpT').value}); toast(r.ok?'Abgelegt in WordCraft/reports':r.error); }catch(e){ toast(e.message); } };
 }
 
+/* ---------- Neue Version erkennen (Web-Version) ----------
+   Fragt version.json ohne Zwischenspeicher ab. Ist eine neuere Version online
+   und läuft keine Mission, lädt die App neu; sonst Hinweis mit Knopf. */
+async function checkVersion(){
+  try{
+    const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const v=await r.json(); if(!v.build||v.build===BUILD_TIME) return;
+    UPDATE_READY=true;
+    const k='wc_reload_'+v.build;
+    if(!SES&&['home','welcome','parent'].includes(UI.view)&&!sessionStorage.getItem(k)){ sessionStorage.setItem(k,'1'); location.reload(); return; }
+    if(!SES&&UI.view==='home') renderHome();
+  }catch(e){}
+}
+
 /* ---------- Start ---------- */
 function wcStart(){
   processStreak();
@@ -3914,10 +3928,10 @@ function wcInit(){
   setInterval(()=>{ if(document.visibilityState==='visible'&&!SYNC.busy) syncNow('interval'); },5*60e3);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') syncNow('visible'); else if(META.dirty) syncNow('hidden'); });
   addEventListener('online',()=>syncNow('online'));
-  if(IS_HTTP&&BUILD_KIND==='web'&&'serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js').then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),60*60e3); }).catch(e=>console.warn('SW',e));
-    let had=!!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!had){ had=true; return; } UPDATE_READY=true; if(!SES&&UI.view==='home') renderHome(); });
+  if(IS_HTTP&&BUILD_KIND==='web'){
+    if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(reg=>{ reg.update().catch(()=>{}); setInterval(()=>reg.update().catch(()=>{}),30*60e3); }).catch(e=>console.warn('SW',e));
+    setTimeout(checkVersion,4000); setInterval(checkVersion,30*60e3);
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkVersion(); });
   }
 }
 
