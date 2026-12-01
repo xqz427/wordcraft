@@ -1,5 +1,5 @@
 /* WordCraft – Offline-Speicher. Lädt die App bei Netz frisch, sonst aus dem Speicher. */
-const CACHE='wordcraft-0.2-2026-12-01-1550';
+const CACHE='wordcraft-0.3-2026-12-01-1800';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
