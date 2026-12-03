@@ -261,6 +261,12 @@ body[class*="chs_"] .crate .lid{background:var(--chest);border-color:var(--chest
   .worldgrid{grid-template-columns:1fr 1fr}
   .lootpop{left:10px;right:10px;bottom:10px}
 }
+/* 0.3.2 sofortige Rückmeldung beim Vokabeltippen */
+.tfb{border:3px solid #000;padding:8px 12px;font-size:17px;color:#1d1d1d;text-align:left}
+.tfb.ok{background:#d6f5c4}.tfb.half{background:#fff1bd}.tfb.x{background:#ffd8d4}
+.tfb .speak{vertical-align:middle}
+@keyframes wcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.answer.shake{animation:wcShake .25s 2;border-color:var(--bad)}
 </style>
 </head>
 <body>
@@ -751,8 +757,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAB3ElEQVR4XrVVPUvDUBS9SnFy6FAyBEGxIkUCBYcM4uBiXTp0yp/QKdD8gI6pdHL0B0hw6PAW7eIvEApvKEKlQqdMDk7FQcItrzfvvTYvNjlT8hLOuffcj7dzZl9Bmdgtgzxe8AOniszFC8QLPhy+irgLFkB213VKERDs7bZXvIDkDGNRvOAAUBFS+L4lqDmIlQAABOePADCbf+SVieJQFJb6U0wXCXYRPmORbdvWXlLqbbtIZZeQsohi9p3bKADZH7kGEo6qp5uLoQ2f+mNkUTDoUhnplUIqr9GqCAbdw5sUaej3pbRoazIWSV8zihz6/a8XDSlAqjXRfWQX/WOUAcCKXZhDXcLwhTkSu1ENBNAcNE2dLNUc0wwkoGmeFXQ6LTpZaI7adaaDRm0J/b7IgJozer5XBdYOmhq4OEF2112uZWz8Tz7SDo1pBiowdmT3rGDdSGYIaMfKs4Jer5esAV4T7NPJeDoZ566BOlZJ1D8PAHAyvwBIxJC03mjWG818NdDuO15JLvQKr83AaBuuLbK66TDw9v6d1m6tPxnblGIzO1qkFU5l8MaZ9ie0xfltbbwkrrMFnt5vAZJkMRzycKmcqP8sTySkMjh29FFsg5UA3tGF4/+TbIjSBf4Av/zPOPmU3wgAAAAASUVORK5CYII=';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.3.2';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-01 18:44';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.3.3';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-03 15:51';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -1959,8 +1965,7 @@ function head(label,extra=''){
 function bindQuit(){ const b=$('#bQuit'); if(b) b.onclick=()=>{ endChunk(); save(); renderQuit(); }; }
 function renderQuit(){
   const prev=SES.counting; SES.counting=false;
-  $('#app').innerHTML=`<div class="panel card">${pxText('MISSION ABBRECHEN?',{s:3})}<p class="mt">Bisherige Antworten sind gespeichert. Für die Serie musst du die Mission aber beenden.</p>
-  <div class="row center"><button class="btn green" id="qBack">WEITERMACHEN</button><button class="btn" id="qYes">ABBRECHEN</button></div></div>`;
+  $('#app').innerHTML=quitHTML();
   $('#qBack').onclick=()=>{ SES.counting=prev; runStep(); };
   $('#qYes').onclick=()=>{ SES=null; syncMissionLock(false); syncNow('quit'); renderHome(); };
 }
@@ -1970,7 +1975,7 @@ function taskFor(id){ const it=IDX[id]; return {id, mode:(clozeParts(it)&&Math.r
 function startSession(mode){
   processStreak();
   SES=newSES(mode); const st=SES.steps; syncMissionLock(true);
-  if(S.inv.fx.xp>0){ S.inv.fx.xp--; SES.xpBoost=true; SES.notes.push('XP-Trank wirkt: doppelte XP in dieser Mission.'); }
+  if(S.inv.fx.xp>0&&mode!=='boss'){ S.inv.fx.xp--; SES.xpBoost=true; SES.notes.push('XP-Trank wirkt: doppelte XP in dieser Mission.'); }
   if(mode==='main'){
     const intro=introduced(), pas=passivePool();
     const warm=shuffle([...shuffle(intro).slice(0,3),...shuffle(pas).slice(0,2)]).slice(0,4);
@@ -1999,6 +2004,8 @@ function startSession(mode){
     if(Math.random()*100<S.settings.heftProb) st.push({k:'heft'});
     if(!st.some(s=>['typed','gr','hw'].includes(s.k))){ SES=null; syncMissionLock(false); renderPosition(); return; }
     st.push({k:'bonus'});
+  } else if(mode==='boss'){
+    if(!addBossStep(st)){ SES=null; syncMissionLock(false); renderHome(); return; }
   } else if(mode==='mini'){
     if(!buildMini(st)){ SES=null; syncMissionLock(false); renderPosition(); return; }
   } else {
@@ -2008,7 +2015,6 @@ function startSession(mode){
     if(intro.length) st.push({k:'typed',tasks:shuffle(intro).slice(0,5).map(id=>Object.assign(taskFor(id),{practice:true})),label:'Extra-Runde'});
   }
   st.push({k:'summary'});
-  if(mode==='main'&&!IS_MOBILE) addBossStep(st);
   runStep();
 }
 function next(){ SES.i++; runStep(); }
@@ -2047,40 +2053,71 @@ function stepMC(s){
 }
 
 /* ---------- Vokabeln: Tippen (Block-Feedback) ---------- */
+/* ---------- Vokabeln tippen: sofortige Rückmeldung je Wort (0.3.2) ----------
+   ✓ → kurz grün, weiter · ○ → richtige Schreibweise zeigen · × / „Weiß ich nicht“ → Lösung zeigen
+   und einmal richtig abtippen lassen; bei wiederholtem Fehler Hinweis „schon zum n. Mal falsch“. */
+function wrongBefore(id){ return S.log.filter(e=>e.id===id&&e.r==='x').length; }
+function sameWord(given,targets){ const g=norm(given).toLowerCase(); return !!g&&targets.some(t=>norm(t).toLowerCase()===g); }
 function stepTyped(s){
-  startChunk('Tippen',s.tasks.length); const ans=[]; let j=0;
+  startChunk('Tippen',s.tasks.length); const rows=[], retry=[]; let j=0, okN=0;
   const show=()=>{
     if(j>=s.tasks.length) return feedback();
-    const t=s.tasks[j], it=IDX[t.id], c=S.cards[t.id];
-    const errN=(c&&c.err&&!t.practice)?`<div class="errnote">⚠ Hier ging's letztes Mal schief. Genau hinschauen!</div>`:'';
+    const t=s.tasks[j], it=IDX[t.id], c=S.cards[t.id], nW=t.practice?0:wrongBefore(t.id);
+    const errN=(c&&c.err&&!t.practice)?`<div class="errnote">⚠ ${nW>=2?`Schon ${nW}× falsch gewesen – diesmal schaffst du's!`:"Hier ging's letztes Mal schief. Genau hinschauen!"}</div>`:'';
     let body;
     if(t.mode==='cloze'){ const p=clozeParts(it); body=`${errN}<div class="hint">Setz das fehlende Wort ein <span class="mut">(${esc(it.de)})</span></div><div class="sent">${esc(p.before)}<span class="gap">&nbsp;</span>${esc(p.after)}</div>`; }
     else body=`${errN}<div class="hint">Auf Englisch:</div><div class="prompt">${esc(it.de)}</div>`;
     $('#app').innerHTML=head(s.label,`<span class="pill">${j+1}/${s.tasks.length}</span>`)+`<div class="panel card">${body}
       <input class="answer mt" id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="…">
-      <div class="row center mt"><button class="btn green" id="ok">OK ⏎</button></div></div>`;
+      <div id="tfb"></div>
+      <div class="row center mt"><button class="btn" id="dk">WEISS ICH NICHT</button><button class="btn green" id="ok">OK ⏎</button></div></div>`;
     bindQuit(); const inp=$('#inp'); inp.focus();
-    const go=()=>{ ans[j]=inp.value; j++; show(); };
-    $('#ok').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); };
-  };
-  const feedback=()=>{
-    endChunk(); const rows=[], retry=[];
-    s.tasks.forEach((t,k)=>{
-      const it=IDX[t.id], given=ans[k]||'';
-      const targets=t.mode==='cloze'?clozeTargets(t.id):variants(t.id);
-      const r=grade(given,targets); const wasNew=applySRS(t,r,given);
+    const targets=t.mode==='cloze'?clozeTargets(t.id):variants(t.id);
+    const sol=t.mode==='cloze'?clozeParts(it).target:it.en;
+    const lastWrong=c&&c.lastWrong;
+    let phase='ask';
+    const advance=()=>{ if(phase==='gone') return; phase='gone'; j++; show(); };
+    const box=(cls,h)=>{ $('#tfb').innerHTML=`<div class="tfb ${cls} mt">${h}</div>`; $$('#tfb .speak').forEach(b=>b.onclick=()=>speak(b.dataset.s)); };
+    const spk=`<button class="speak" data-s="${esc(it.en)}">🔊</button>`;
+    const judge=given=>{
+      const r=grade(given,targets), prev=t.practice?0:wrongBefore(t.id);
+      const wasNew=applySRS(t,r,given);
       if(wasNew&&r==='x') retry.push({id:t.id,mode:'type',retry:true});
       addXP({ok:10,half:5,x:1}[r]);
       const rec=dayRec(); rec.typed++; if(r==='ok') rec.ok++; if(r==='half') rec.half++;
-      SES.typed++; if(r==='ok') SES.ok++;
+      SES.typed++; if(r==='ok'){ SES.ok++; okN++; }
       S.log.push({t:today(),id:t.id,m:t.mode,g:given,r});
-      const sol=t.mode==='cloze'?clozeParts(it).target:it.en;
       rows.push(`<tr><td class="sym r-${r}">${SYM[r]}</td><td>${t.mode==='cloze'?esc(clozeParts(it).full):esc(it.de)}</td><td>${given?esc(given):'<span class="mut">(leer)</span>'}</td><td><b>${esc(sol)}</b><button class="speak" data-s="${esc(it.en)}">🔊</button></td></tr>`);
-    });
+      save(); return {r,prev};
+    };
+    const submit=()=>{
+      if(phase==='ask'){
+        const given=inp.value, {r,prev}=judge(given);
+        inp.readOnly=true; $('#dk').style.display='none'; $('#ok').textContent='WEITER ⏎';
+        if(r==='ok'){ beep('ok'); phase='done'; box('ok',`<b>✓ Richtig!</b> ${esc(sol)} ${spk}`); setTimeout(()=>{ if(phase==='done'&&document.body.contains(inp)) advance(); },900); return; }
+        if(r==='half'){ beep('click'); phase='done'; box('half',`<b>○ Fast!</b> So schreibt man es: <b>${esc(sol)}</b> ${spk}<div class="small mt2">Du hattest: ${esc(given)}</div>`); return; }
+        beep('bad'); phase='copy';
+        const again=prev>=1?`<div class="mt2"><b>⚠ Schon zum ${prev+1}. Mal falsch.</b>${lastWrong&&lastWrong!=='(leer)'?` Letztes Mal hattest du: <i>${esc(lastWrong)}</i>`:''}</div>`:'';
+        const ex=t.mode!=='cloze'&&it.ex?`<div class="small mt2">Beispiel: ${esc(exFull(it))}</div>`:'';
+        box('x',`<b>${given.trim()?'× Falsch.':'× Nicht gewusst.'}</b> Richtig ist: <b id="tsol">${esc(sol)}</b> ${spk}${given.trim()?`<div class="small mt2">Du hattest: ${esc(given)}</div>`:''}${again}${ex}<div class="mt2"><b>Tipp es jetzt einmal richtig ab:</b></div>`);
+        inp.readOnly=false; inp.value=''; inp.dataset.copy='1'; $('#ok').textContent='OK ⏎'; inp.focus();
+        return;
+      }
+      if(phase==='copy'){
+        if(sameWord(inp.value,targets)){ beep('ok'); advance(); }
+        else { beep('bad'); inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.select(); }
+        return;
+      }
+      if(phase==='done') advance();
+    };
+    $('#ok').onclick=submit; $('#dk').onclick=()=>{ if(phase==='ask'){ inp.value=''; submit(); } };
+    inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
+  };
+  const feedback=()=>{
+    endChunk();
     if(S.log.length>800) S.log=S.log.slice(-800);
     if(retry.length) SES.steps.splice(SES.i+1,0,{k:'typed',tasks:retry,label:'Gleich nochmal'});
-    save();
-    const okN=rows.filter(r=>r.includes('r-ok')).length; beep(okN>=s.tasks.length-1?'ok':'click');
+    save(); beep(okN>=s.tasks.length-1?'ok':'click');
     SES.counting=true;
     $('#app').innerHTML=head(s.label)+`<div class="panel">
       <div class="row">${pxText('AUSWERTUNG',{s:2})}<span class="sp"></span><span class="pill">${okN}/${s.tasks.length} ✓</span></div>
@@ -2092,6 +2129,7 @@ function stepTyped(s){
   };
   show();
 }
+
 function applySRS(t,r,given){
   const c=S.cards[t.id] ||= {intro:today(),due:today(),ivl:0,reps:0,lapses:0,err:false,isNew:true};
   const tom=addDays(today(),1);
@@ -2486,10 +2524,11 @@ function stepSummary(){
     ${mw.length?`<div class="mt"><div class="label">Besiegte Fehler-Mobs</div><div class="row center">${mw.map(([c,n])=>`<span title="${esc(GR_ERR[c]?.mob)}">${mob(c,40,'')}×${n}</span>`).join(' ')}</div></div>`:''}
     ${lootSummaryHTML()}${SES.tierUps.map(t=>`<p><b>⬆ ${esc(t)}</b></p>`).join('')}
     ${SES.notes.map(n=>`<p>${esc(n)}</p>`).join('')}
-    <div class="row center mt">${!rec.done?'<button class="btn blue" id="ex">EXTRA-RUNDE</button>':''}<button class="btn green" id="fin">WEITER ▶</button></div></div>`;
+    ${bossOfferHTML()}<div class="row center mt">${!rec.done?'<button class="btn blue" id="ex">EXTRA-RUNDE</button>':''}<button class="btn green" id="fin">WEITER ▶</button></div></div>`;
   const after=()=>{ const lv=SES.levelUps.slice(); SES.levelUps=[]; showLevelUps(lv,()=>showChests(renderHome)); };
   $('#fin').onclick=after;
   if($('#ex')) $('#ex').onclick=()=>{ const lv=SES.levelUps.slice(); SES.levelUps=[]; showLevelUps(lv,()=>startSession('extra')); };
+  if($('#bossGo')) $('#bossGo').onclick=()=>{ const lv=SES.levelUps.slice(); SES.levelUps=[]; showLevelUps(lv,()=>showChests(()=>startSession('boss'))); };
 }
 function showLevelUps(list,done){
   if(!list.length) return done();
@@ -3428,15 +3467,40 @@ function bossCode(){
   const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   return top.find(code=>bossSkillFor(code))||'F0';
 }
-function addBossStep(st){
-  if(!S.settings.boss) return;
-  const wk=isoWeek(today()).key, b=S.boss[wk];
-  if(b&&(b.wins||0)>0) return;
-  const code=b&&b.code||bossCode(), sk=bossSkillFor(code); if(!sk) return;
-  if(!b) S.boss[wk]={code,wins:0,tries:0};
-  const i=st.findIndex(s=>s.k==='summary'); const step={k:'gr',sk,boss:code,items:buildGrItems(sk,8)};
-  if(i>=0) st.splice(i,0,{k:'title',ic:'skull',t:'WOCHENBOSS!',sub:`${GR_ERR[code]?.mob||'Boss'} ist aufgetaucht. Besiege ihn mit 6 von 8 richtigen Antworten – Belohnung: Boss-Krone und seltene Beute.`},step);
+/* 0.3.2: Boss ist freiwillig – eigener Kampf außerhalb der Tagesmission (Startseite oder Abschluss-Bildschirm, nur PC) */
+function bossReady(){
+  if(IS_MOBILE||!S.settings.boss) return null;
+  const b=S.boss[isoWeek(today()).key]; if(b&&(b.wins||0)>0) return null;
+  const code=b&&b.code||bossCode(), sk=bossSkillFor(code); return sk?{code,sk}:null;
 }
+function addBossStep(st){
+  const r=bossReady(); if(!r) return false;
+  const wk=isoWeek(today()).key; if(!S.boss[wk]) S.boss[wk]={code:r.code,wins:0,tries:0};
+  st.push({k:'title',ic:'skull',t:'WOCHENBOSS!',sub:`${GR_ERR[r.code]?.mob||'Boss'} ist aufgetaucht. Besiege ihn mit 6 von 8 richtigen Antworten – Belohnung: Boss-Krone und seltene Beute. Der Kampf ist freiwillig: Abbrechen kostet nichts.`},
+          {k:'gr',sk:r.sk,boss:r.code,items:buildGrItems(r.sk,8)});
+  return true;
+}
+function bossOfferHTML(){
+  const r=bossReady(); if(!r) return '';
+  return `<div class="mt row center">${bossImg(r.code,42)}<span>👑 Wochenboss <b>${esc(GR_ERR[r.code]?.mob||'')}</b> wartet – <b>freiwillig</b>, dein Tag ist davon unabhängig.</span><button class="btn red tiny" id="bossGo">KÄMPFEN</button></div>`;
+}
+/* 0.3.2: Abbrechen mit klarer Warnung, wenn der Tag noch nicht geschafft ist */
+function quitInfo(){
+  const open=!!SES&&['main','mini'].includes(SES.mode)&&!dayRec().done;
+  const left=SES?SES.steps.slice(SES.i).filter(s=>['mc','typed','match','gr','hw','grheft','heft'].includes(s.k)).length:0;
+  return {open,left};
+}
+function quitHTML(){
+  const q=quitInfo();
+  if(q.open) return `<div class="panel card">${pxText('HALT! TAG NOCH NICHT GESCHAFFT',{s:3,c:'#ff6b5e'})}
+    <div class="warnbox mt"><b>⚠ Wenn du jetzt abbrichst, zählt der heutige Tag nicht:</b><br>kein Serien-Tag 🔥 · kein Missions-Gold · keine Tages-Truhe.<br>Beim nächsten Start kommt eine neue, komplette Mission.</div>
+    <p class="mt">Gespeichert bleiben nur deine Antworten und die Übungszeit.${q.left?` Bis zum Ziel fehlen noch <b>${q.left} ${q.left===1?'Aufgabe':'Aufgaben'}</b>.`:''}</p>
+    <div class="row center"><button class="btn green big" id="qBack">WEITERMACHEN</button><button class="btn red" id="qYes">TROTZDEM ABBRECHEN</button></div></div>`;
+  const boss=SES&&SES.mode==='boss';
+  return `<div class="panel card">${pxText(boss?'BOSSKAMPF ABBRECHEN?':'RUNDE ABBRECHEN?',{s:3})}<p class="mt">${boss?'Der Wochenboss ist freiwillig. Es geht nichts verloren – du kannst ihn diese Woche jederzeit wieder herausfordern.':'Deine Antworten sind gespeichert. Es geht nichts verloren.'}</p>
+  <div class="row center"><button class="btn green" id="qBack">WEITERMACHEN</button><button class="btn" id="qYes">ABBRECHEN</button></div></div>`;
+}
+addEventListener('beforeunload',e=>{ try{ if(quitInfo().open&&!SES.logged){ save(); e.preventDefault(); e.returnValue=''; } }catch(_){} });
 function bossBox(s,j,res){
   const ok=res.filter(r=>r.r==='ok').length, hp=8-ok;
   return `<div class="center">${bossImg(s.boss,84)}<div class="hearts">${Array.from({length:8},(_,i)=>`<i class="${i<hp?'on':''}"></i>`).join('')}</div></div>`;
@@ -3449,7 +3513,7 @@ function bossFinish(s,res){
   if(SES) SES.bossResult={code:s.boss,won};
   save();
   return won?`<div class="mt">${pxText('BOSS BESIEGT!',{s:4,c:'#ffe14a'})}</div><p>${esc(GR_ERR[s.boss]?.mob||'')} ist geschlagen: Boss-Krone, Beute, +25 Gold, +50 XP.</p>`
-            :`<p class="mt"><b>${esc(GR_ERR[s.boss]?.mob||'Der Boss')} ist entkommen</b> (${ok}/8, nötig 6). Er wartet in der nächsten Mission.</p>`;
+            :`<p class="mt"><b>${esc(GR_ERR[s.boss]?.mob||'Der Boss')} ist entkommen</b> (${ok}/8, nötig 6). Du kannst ihn diese Woche jederzeit erneut herausfordern.</p>`;
 }
 
 /* ---------- Kompass (Tipp in Grammatik-Runden) ---------- */
@@ -3545,12 +3609,13 @@ function adventureHTML(){
   return `<div class="panel mt"><div class="label">Abenteuer</div><div class="row mt2" style="gap:10px;flex-wrap:wrap">
     <div class="row" style="gap:4px">${top.length?top.map(id=>`<span class="minislot">${itemIcon(id,30)}<span class="cnt">${pxText(invCount(id),{s:1})}</span></span>`).join(''):'<span class="mut small">Inventar leer</span>'}</div><span class="sp"></span>
     <button class="btn tiny" id="bInv">🎒 INVENTAR</button><button class="btn tiny" id="bBest">📖 MONSTERBUCH</button><button class="btn tiny" id="bWorld">🌍 ${esc(w.n.toUpperCase())}</button></div>
-    ${S.settings.boss&&availSkills().length?`<div class="small mt2">${wk&&wk.wins?'👑 Wochenboss besiegt – nächste Woche kommt ein neuer.':`👑 Wochenboss: <b>${esc(GR_ERR[wk?wk.code:bossCode()]?.mob||'')}</b> wartet in der Tagesmission${IS_MOBILE?' am PC':''}.`}</div>`:''}</div>`;
+    ${S.settings.boss&&availSkills().length?`<div class="small mt2 row" style="gap:8px">${wk&&wk.wins?'👑 Wochenboss besiegt – nächste Woche kommt ein neuer.':`<span>👑 Wochenboss: <b>${esc(GR_ERR[wk?wk.code:bossCode()]?.mob||'')}</b> wartet${IS_MOBILE?' am PC':''} – freiwillig, diese Woche jederzeit.</span>${!IS_MOBILE&&bossReady()?'<button class="btn red tiny" id="bBoss">👑 KÄMPFEN</button>':''}`}</div>`:''}</div>`;
 }
 function adventureHook(){
   if($('#bInv')) $('#bInv').onclick=()=>renderInventory();
   if($('#bBest')) $('#bBest').onclick=renderBestiary;
   if($('#bWorld')) $('#bWorld').onclick=renderWorlds;
+  if($('#bBoss')) $('#bBoss').onclick=()=>startSession('boss');
 }
 function levelGift(L){
   if(S.settings.loot) giveItem(lootPick('level'),1,'Level '+L);
@@ -3568,7 +3633,7 @@ function settingsGame(){
       <span>Beute-Chance pro Monster</span><span><input type="number" id="gChance" value="${s.lootChance}" min="0" max="100" style="width:80px"> %</span>
       <span>Verkaufswert</span><span><input type="number" id="gSell" value="${s.sellFactor}" min="0" max="3" step="0.5" style="width:80px"> × Grundwert <span class="mut small">0 = Verkaufen aus (kein Gold aus Beute)</span></span>
       <span>Händler</span><label><input type="checkbox" id="gMerch" ${s.merchant?'checked':''}> Tränke, Kompass, Totem und Kosmetik für Gold</label>
-      <span>Wochenboss</span><label><input type="checkbox" id="gBoss" ${s.boss?'checked':''}> einmal pro Woche in der Tagesmission (PC)</label>
+      <span>Wochenboss</span><label><input type="checkbox" id="gBoss" ${s.boss?'checked':''}> freiwilliger Kampf, einmal pro Woche zu gewinnen (PC, Startseite und nach der Mission)</label>
     </div><p class="mut small">Grundwerte: Rohstoffe 1–4 Gold, seltene 3–6, epische 8–15, legendäre 20–25. Gold aus Beute fließt in denselben Shop wie deine echten Belohnungen – bei Bedarf Verkaufswert senken.</p>
     <button class="btn green tiny" id="gSave">SPEICHERN</button></div>`);
   $('#gSave').onclick=()=>{ Object.assign(s,{loot:$('#gLoot').checked,lootChance:Math.max(0,Math.min(100,+$('#gChance').value||0)),sellFactor:Math.max(0,Math.min(3,+$('#gSell').value||0)),merchant:$('#gMerch').checked,boss:$('#gBoss').checked}); save(); toast('Gespeichert'); };
