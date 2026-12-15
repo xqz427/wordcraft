@@ -1352,8 +1352,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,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';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.0';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-15 17:54';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.1';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-15 22:42';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -6069,6 +6069,9 @@ const PAR_SUBS={ov:[['now','Lagebild'],['hist','Verlauf 14 Tage']],stoff:[['gr',
   set:[['allg','Allgemein'],['tol','Toleranz & Lesen'],['frei','Frei-Tage'],['sync','Sync & Geräte'],['bericht','Lernbericht'],['backup','Backup'],['look','Darstellung']]};
 const PAR_OLD={overview:['ov','now'],grammar:['stoff','gr'],vocab:['stoff','vok'],free:['set','frei'],shop:['shop'],settings:['set','allg'],sync:['set','sync'],report:['set','bericht'],backup:['set','backup']};
 
+/* Eltern-Gerät: ohne PIN, solange dort nicht ausdrücklich eingeschaltet (Einstellung nur auf diesem Gerät) */
+function parNoPin(){ return META&&META.role==='eltern'&&!META.parentPin; }
+function renderParent(){ UI.view='parent'; if(parNoPin()) return renderAdmin('overview'); pinGate(()=>renderAdmin('overview')); }
 function renderAdmin(tab){
   const m=PAR_OLD[tab]; if(m){ PAR.sec=m[0]; if(m[1]) PAR.sub[m[0]]=m[1]; }
   else if(PAR_SECS.some(s=>s[0]===tab)) PAR.sec=tab;
@@ -6092,7 +6095,7 @@ function renderPar(){
   $('#app').innerHTML=`
   <div id="ptop"><div class="brand">${parLogo()}<div><div class="t">Elternzentrale</div><div class="s">WordCraft · ${esc(S.player)}</div></div></div>
     <span class="spacer"></span>${syncBadge()}<span id="psave">${esc(syncActive()?syncStatusText():'lokal gespeichert')}</span>
-    ${META.role!=='eltern'?`<button class="pbtn ghost" id="pKid">${phone?'↩':'↩ Zu '+esc(S.player)}</button>`:''}<button class="pbtn" id="pLock">🔒${phone?'':' Sperren'}</button></div>
+    ${META.role!=='eltern'?`<button class="pbtn ghost" id="pKid">${phone?'↩':'↩ Zu '+esc(S.player)}</button>`:''}${parNoPin()?'':`<button class="pbtn" id="pLock">🔒${phone?'':' Sperren'}</button>`}</div>
   <div id="prail" aria-hidden="true"><div class="track"></div></div>
   <div id="pwrap">
     ${phone?'':`<aside id="pnav"><section class="pp"><div class="ph">Bereiche</div><div class="pnl">${nav}</div></section>
@@ -6103,7 +6106,7 @@ function renderPar(){
   </div>${tabbar}`;
   $$('[data-sec]').forEach(b=>b.onclick=()=>{ if(b.dataset.sec==='more') return parMore(); PAR.sec=b.dataset.sec; renderPar(); window.scrollTo(0,0); });
   $$('[data-sub]').forEach(b=>b.onclick=()=>{ PAR.sub[PAR.sec]=b.dataset.sub; renderPar(); });
-  $('#pLock').onclick=()=>{ adminUnlockedAt=0; document.body.classList.remove('par4'); document.body.classList.add('v4'); renderHome(); };
+  if($('#pLock')) $('#pLock').onclick=()=>{ adminUnlockedAt=0; document.body.classList.remove('par4'); document.body.classList.add('v4'); renderHome(); };
   if($('#pKid')) $('#pKid').onclick=()=>{ adminUnlockedAt=0; document.body.classList.remove('par4'); document.body.classList.add('v4'); renderHome(); };
   const R={ov:{now:parOverview,hist:admOverview},err:parErrors,read:parReading,task:parTasks,shop:admShop,stoff:{gr:admGrammar,vok:admVocab},
     set:{allg:admSettings,tol:parTolerance,frei:admFree,sync:admSync,bericht:admReport,backup:admBackup,look:parLook}}[PAR.sec];
@@ -6347,7 +6350,9 @@ function parLook(){
       <span class="small mut">Bleibt nur in diesem Browser gespeichert und wird nicht synchronisiert oder veröffentlicht. Große Bilder werden verkleinert.</span></div>
     <label class="pf">Abdunkeln<input type="range" id="wpD" min="0" max="0.9" step="0.05" value="${dim}"></label>
     <label class="chk"><input type="checkbox" id="botOn" ${bot?'checked':''}> Schienenroboter anzeigen</label>
+    ${META.role==='eltern'?`<label class="chk"><input type="checkbox" id="pinOn" ${META.parentPin?'checked':''}> PIN auf diesem Gerät abfragen</label><span class="small mut">Aus: Die Elternzentrale öffnet hier ohne PIN. Felix' Geräte fragen die PIN weiterhin ab.</span>`:''}
   </div></section>`;
+  if($('#pinOn')) $('#pinOn').onchange=e=>{ META.parentPin=e.target.checked; metaSave(); if(META.parentPin) adminUnlockedAt=Date.now(); toast(META.parentPin?'PIN wird wieder abgefragt':'Keine PIN mehr auf diesem Gerät'); renderPar(); };
   $('#wpF').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const img=new Image(); img.onload=()=>{ const sc=Math.min(1,2560/img.width); const c=document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     try{ localStorage.setItem('wordcraft_par_wp',c.toDataURL('image/jpeg',.82)); toast('Hintergrund gesetzt'); }catch(x){ toast('Bild zu groß für den Speicher'); } URL.revokeObjectURL(img.src); parBg(); parLook(); }; img.src=URL.createObjectURL(f); };
   $('#wpDel').onclick=()=>{ try{ localStorage.removeItem('wordcraft_par_wp'); }catch(e){} parBg(); parLook(); };
