@@ -273,7 +273,7 @@ body[class*="chs_"] .crate .lid{background:var(--chest);border-color:var(--chest
 }
 /* 0.3.2 sofortige Rückmeldung beim Vokabeltippen */
 .tfb{border:3px solid #000;padding:8px 12px;font-size:17px;color:#1d1d1d;text-align:left}
-.tfb.ok{background:#d6f5c4}.tfb.half{background:#fff1bd}.tfb.x{background:#ffd8d4}
+.tfb.ok{background:#d6f5c4}.tfb.half{background:#fff1bd}.tfb.x{background:#ffd8d4}.tfb.ny{background:#e6defc}
 .tfb .speak{vertical-align:middle}
 @keyframes wcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .answer.shake{animation:wcShake .25s 2;border-color:var(--bad)}
@@ -394,6 +394,9 @@ body.v4 .sym.r-ok{color:var(--w-ok)}body.v4 .sym.r-half{color:var(--w-half)}body
 body.v4 .tfb.typo{border-color:var(--w-typo);background:linear-gradient(180deg,rgba(159,216,255,.16),rgba(159,216,255,.05))}
 body.v4 .tfb.half{border-color:var(--w-half);background:linear-gradient(180deg,rgba(255,179,71,.2),rgba(255,179,71,.06))}
 body.v4 .tfb.x{border-color:var(--w-bad);background:linear-gradient(180deg,rgba(255,106,90,.18),rgba(255,106,90,.05))}
+body.v4 .tfb.ny{border-color:#b9a6ff;background:linear-gradient(180deg,rgba(185,166,255,.18),rgba(185,166,255,.05))}
+body.v4 .nyb{opacity:.85;font-size:13px}
+.nyChip{cursor:pointer;font:inherit;font-weight:700}
 .tsym{font-family:var(--w-px,monospace);font-size:44px;font-weight:700;line-height:1}
 .tsym.c-ok{color:#7fdc6a}.tsym.c-T{color:#9fd8ff}.tsym.c-half{color:#ffb347}.tsym.c-x{color:#ff6a5a}
 .tbadge{display:inline-block;font-family:var(--w-body,sans-serif);font-weight:900;font-size:12px;letter-spacing:.06em;padding:3px 9px;border-radius:3px;text-transform:uppercase}
@@ -406,6 +409,7 @@ body.v4 .tfb.x{border-color:var(--w-bad);background:linear-gradient(180deg,rgba(
 .clsTag.cT{background:#9fd8ff;color:#0a2440}
 .clsTag.cR,.clsTag.cP,.clsTag.cF,.clsTag.cU{background:#ffb347;color:#3a1d05}
 .clsTag.cA,.clsTag.cW,.clsTag.cN{background:#ff6a5a;color:#3a0a06}
+.clsTag.cNY{background:#b9a6ff;color:#1e0f4a}
 /* Kombo */
 .combo-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--w-px,monospace);font-weight:700;font-size:15px;padding:3px 10px;border-radius:4px;background:#1a110b;border:2px solid #000;color:#f2c14e}
 .combo-pill .pips{display:inline-flex;gap:3px}.combo-pill .pips i{width:9px;height:9px;background:#3a2a1a;border:1px solid #000;display:block}
@@ -1352,8 +1356,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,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';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.1';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-15 22:42';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.2';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-19 23:45';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -1376,7 +1380,7 @@ function speak(t){ try{ const u=new SpeechSynthesisUtterance(String(t).replace(/
    Reine Funktionen ohne Oberfläche. Wird auch in den automatischen Tests
    (Node) geladen.
    ===================================================================== */
-const WC_SUBJ_KEYS=['position','posLog','exclude','cards','extraAlt','approved','grammar','mobs'];
+const WC_SUBJ_KEYS=['position','posLog','exclude','cards','extraAlt','approved','grammar','mobs','notYet'];
 const WC_SUBJECTS={ en:{name:'Englisch', lang:'en-GB', book:'Green Line 3 G9 (Klett)'},
                     fr:{name:'Französisch', lang:'fr-FR', book:'Découvertes Série jaune 1 (Klett)', planned:true} };
 const WC_DAY_ADD=['active','typed','ok','half','hw','gr','grOk','gold','goldAcc','mini','readMin','fast'];
@@ -2275,7 +2279,7 @@ function defaultState(){
     settings:{ minMin:15, newPerDay:10, maxReview:25, hwWords:6, heftProb:20, idleSec:120, pinHash:null, grChunks:3, grItems:5, sound:true,
       goldPerMin:1, goldMission:10, goldStreakMax:20, goldChestMin:5, goldChestMax:25, goldAccCap:8 },
     register:null,
-    position:{ page:null, setAt:null, method:null }, posLog:[], exclude:[],
+    position:{ page:null, setAt:null, method:null }, posLog:[], exclude:[], notYet:{},
     cards:{}, extraAlt:{}, approved:{},
     grammar:{ topics:{if1:true, if2:true, refl:false}, skills:{}, errLog:[], recent:[] },
     mobs:{},
@@ -2310,9 +2314,9 @@ function unitLabel(page){ const p=partOf(page); return p.replace(/^U(\d)/,'Unit 
 function excludedPage(pg){ return S.exclude.some(([a,b])=>pg>=a&&pg<=b); }
 function posAllows(it){ return S.position.page && it.page<=S.position.page && !excludedPage(it.page); }
 const approved=it=>!it.check||S.approved[it.id];
-function getNew(){ return REG().items.filter(it=>it.learn&&posAllows(it)&&approved(it)&&!S.cards[it.id]).map(it=>it.id); }
+function getNew(){ return REG().items.filter(it=>it.learn&&posAllows(it)&&approved(it)&&!S.cards[it.id]&&!nyActive(it.id)).map(it=>it.id); }
 function introduced(){ return Object.keys(S.cards).filter(id=>IDX[id]); }
-function passivePool(){ return REG().items.filter(it=>!it.learn&&posAllows(it)).map(it=>it.id); }
+function passivePool(){ return REG().items.filter(it=>!it.learn&&posAllows(it)&&!nyActive(it.id)).map(it=>it.id); }
 function getDue(){
   const t=today();
   return introduced().filter(id=>S.cards[id].due<=t)
@@ -2654,7 +2658,8 @@ function stepMC(s){
 /* ---------- Vokabeln: Tippen (Block-Feedback) ---------- */
 /* ---------- Vokabeln tippen: sofortige Rückmeldung je Wort (0.3.2) + Fehlerdiagnose (0.4) ----------
    OK/V/G → ✓ · T → ≈ (zählt als gewusst) · R/P/F/U → ○ (halb) · A/W/N → ×
-   Abtippen nötig bei R, P, A, W, N. Kombo-Bonus für sorgfältig richtige Antworten (≥ 2 s). */
+   Abtippen nötig bei R, P, A, W, N. Kombo-Bonus für sorgfältig richtige Antworten (≥ 2 s).
+   0.4.2: Knopf „HATTEN WIR NOCH NICHT“ (notyet4.js) – Wort wird zurückgestellt, zählt nicht. */
 function wrongBefore(id){ return S.log.filter(e=>e.id===id&&e.r==='x').length; }
 function sameWord(given,targets){ const g=norm(given).toLowerCase(); return !!g&&targets.some(t=>norm(t).toLowerCase()===g); }
 function copyOk(given,id,mode){ const d=dgForItem(id,mode,given); return ['OK','V','G','T'].includes(d.cls); }
@@ -2671,8 +2676,9 @@ function comboTick(ok,ms){
 }
 function comboHTML(){ const c=(SES&&SES.combo)||0; return c>=2?`<span class="pill combo-pill" title="Richtige Antworten in Folge">KOMBO ×${c}</span>`:''; }
 function stepTyped(s){
-  startChunk('Tippen',s.tasks.length); const rows=[], retry=[]; let j=0, okN=0;
+  startChunk('Tippen',s.tasks.length); const rows=[], retry=[]; let j=0, okN=0, asked=0;
   const show=()=>{
+    while(j<s.tasks.length&&nyActive(s.tasks[j].id)) j++;
     if(j>=s.tasks.length) return feedback();
     const t=s.tasks[j], it=IDX[t.id], c=S.cards[t.id], nW=t.practice?0:wrongBefore(t.id);
     const errN=(c&&c.err&&!t.practice)?`<div class="errnote">⚠ ${nW>=2?`Schon ${nW}× falsch gewesen – diesmal schaffst du's!`:"Hier ging's letztes Mal schief. Genau hinschauen!"}</div>`:'';
@@ -2682,7 +2688,8 @@ function stepTyped(s){
     $('#app').innerHTML=head(s.label,`${comboHTML()}<span class="pill">${j+1}/${s.tasks.length}</span>`)+`<div class="panel card">${body}
       <input class="answer mt" id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="…">
       <div id="tfb"></div>
-      <div class="row center mt"><button class="btn" id="dk">WEISS ICH NICHT</button><button class="btn green" id="ok">OK ⏎</button></div></div>`;
+      <div class="row center mt"><button class="btn" id="dk">WEISS ICH NICHT</button><button class="btn green" id="ok">OK ⏎</button></div>
+      ${t.retry?'':'<div class="row center mt2"><button class="btn tiny nyb" id="ny" title="Im Unterricht noch nicht drangewesen">HATTEN WIR NOCH NICHT</button></div>'}</div>`;
     bindQuit(); const inp=$('#inp'); inp.focus();
     const shownAt=Date.now();
     const targets=t.mode==='cloze'?clozeTargets(t.id):variants(t.id);
@@ -2700,7 +2707,7 @@ function stepTyped(s){
       addXP({ok:10,half:5,x:1}[r]);
       const rec=dayRec(); rec.typed++; if(r==='ok') rec.ok++; if(r==='half') rec.half++;
       if(ms<2000&&r!=='ok') rec.fast=(rec.fast||0)+1;
-      SES.typed++; if(r==='ok'){ SES.ok++; okN++; }
+      SES.typed++; asked++; if(r==='ok'){ SES.ok++; okN++; }
       S.log.push({t:today(),lv:1,id:t.id,m:t.mode,g:given,r,cls:d.cls,sev:d.sev,det:String(d.det||'').slice(0,60),ms:Math.min(ms,600000)});
       statVocab(today(),d.cls);
       rows.push(`<tr><td class="sym r-${r}">${d.cls==='T'?'≈':SYM[r]}</td><td>${t.mode==='cloze'?esc(clozeParts(it).full):esc(it.de)}</td><td>${given?esc(given):'<span class="mut">(leer)</span>'}</td><td><b>${esc(sol)}</b><button class="speak" data-s="${esc(it.en)}" aria-label="Vorlesen">🔊</button></td><td><span class="clsTag c${d.cls}">${esc(DG_CLS[d.cls].name)}</span></td></tr>`);
@@ -2710,7 +2717,7 @@ function stepTyped(s){
     const submit=()=>{
       if(phase==='ask'){
         const given=inp.value, {d,r,prev,ms}=judge(given);
-        inp.readOnly=true; $('#dk').style.display='none'; $('#ok').textContent='WEITER ⏎';
+        inp.readOnly=true; $('#dk').style.display='none'; if($('#ny')) $('#ny').remove(); $('#ok').textContent='WEITER ⏎';
         const combo=comboTick(r==='ok',ms);
         const cls=d.cls, tagH=`<span class="clsTag c${cls}">${esc(DG_CLS[cls].name.toUpperCase())}</span>`;
         if(cls==='OK'){ beep('ok'); phase='done'; box('ok',`<b>✓ Richtig!</b> ${esc(sol)} ${spk}${combo}`); setTimeout(()=>{ if(phase==='done'&&document.body.contains(inp)) advance(); },combo?1600:900); return; }
@@ -2741,19 +2748,43 @@ function stepTyped(s){
       }
       if(phase==='done') advance();
     };
+    const nyPress=()=>{
+      if(phase!=='ask') return;
+      const known=nyKnown(t.id);
+      if(known!==null){ beep('click'); if($('#ny')) $('#ny').remove(); box('half',`<b>Das hattet ihr schon.</b><div class="mt2">${known?`Am ${fmtDate(known)} wusstest du es`:'Du wusstest es schon einmal'} – versuch's! Sonst: WEISS ICH NICHT.</div>`); inp.focus(); return; }
+      const undo=[nyMark(t.id,'einzeln')]; phase='done';
+      inp.readOnly=true; inp.value=''; $('#dk').style.display='none'; if($('#ny')) $('#ny').remove(); $('#ok').textContent='WEITER ⏎';
+      const rowI=rows.push(`<tr><td class="sym">–</td><td>${t.mode==='cloze'?esc(clozeParts(it).full):esc(it.de)}</td><td><span class="mut">–</span></td><td><b>${esc(sol)}</b><button class="speak" data-s="${esc(it.en)}" aria-label="Vorlesen">🔊</button></td><td><span class="clsTag cNY">noch nicht gehabt</span></td></tr>`)-1;
+      save(); beep('click');
+      const auto=it.page>=(S.position.page||it.page), rest=nyRestOfPage(t.id);
+      const draw=nRest=>{
+        box('ny',`<b>Okay, zurückgestellt.</b> Zählt nicht als Fehler.<div class="mt2">Zur Info: <b>${esc(sol)}</b> ${spk}</div>
+          <div class="small mt2">${auto?`Kommt wieder, sobald ihr weiter als Seite ${it.page} seid.`:`Kommt wieder, wenn du es unter „Wo seid ihr?“ (Knopf S. bei Englisch) freigibst.`}</div>
+          ${nRest?`<div class="mt2">Dazu ${nRest} weitere Wörter von Seite ${it.page} zurückgestellt.</div>`:rest.length?`<div class="mt2">Den Rest von Seite ${it.page} hattet ihr auch noch nicht? <span class="small">(${rest.length} Wörter: ${rest.slice(0,6).map(id=>esc(IDX[id].en)).join(', ')}${rest.length>6?' …':''})</span>
+            <div class="row mt2"><button class="btn tiny" id="nyRest">JA, REST VON SEITE ${it.page} AUCH</button></div></div>`:''}
+          <div class="row mt2"><button class="btn tiny" id="nyUndo">RÜCKGÄNGIG</button></div>`);
+        if($('#nyRest')) $('#nyRest').onclick=()=>{ rest.forEach(id=>undo.push(nyMark(id,'rest'))); save(); draw(rest.length); };
+        $('#nyUndo').onclick=()=>{ undo.slice().reverse().forEach(nyUndo); rows.splice(rowI,1); save(); phase='gone'; show(); };
+      };
+      draw(0);
+    };
+    if($('#ny')) $('#ny').onclick=nyPress;
     $('#ok').onclick=submit; $('#dk').onclick=()=>{ if(phase==='ask'){ inp.value=''; submit(); } };
     inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
   };
   const feedback=()=>{
     endChunk();
     if(S.log.length>800) S.log=S.log.slice(-800);
-    if(retry.length) SES.steps.splice(SES.i+1,0,{k:'typed',tasks:retry,label:'Gleich nochmal'});
-    save(); beep(okN>=s.tasks.length-1?'ok':'click');
+    const retry2=retry.filter(r=>!nyActive(r.id));
+    if(retry2.length) SES.steps.splice(SES.i+1,0,{k:'typed',tasks:retry2,label:'Gleich nochmal'});
+    save();
+    if(!rows.length) return next();
+    beep(okN>=asked-1?'ok':'click');
     SES.counting=true;
     $('#app').innerHTML=head(s.label)+`<div class="panel">
-      <div class="row">${pxText('AUSWERTUNG',{s:2})}<span class="sp"></span>${comboHTML()}<span class="pill">${okN}/${s.tasks.length} ✓</span></div>
+      <div class="row">${pxText('AUSWERTUNG',{s:2})}<span class="sp"></span>${comboHTML()}<span class="pill">${okN}/${asked} ✓</span></div>
       <table class="mt"><tr><th></th><th>Aufgabe</th><th>Deine Antwort</th><th>Lösung</th><th>Art</th></tr>${rows.join('')}</table>
-      <p class="mut small">✓ richtig · ≈ Vertipper (zählt) · ○ halb (Schreibung, Präposition, Form) · × nicht gewusst</p>
+      <p class="mut small">✓ richtig · ≈ Vertipper (zählt) · ○ halb (Schreibung, Präposition, Form) · × nicht gewusst${rows.length>asked?' · – noch nicht gehabt (zählt nicht)':''}</p>
       <div class="row"><span class="sp"></span><button class="btn green" id="nx">WEITER ▶</button></div></div>`;
     bindQuit(); $$('.speak').forEach(b=>b.onclick=()=>speak(b.dataset.s));
     $('#nx').onclick=next; $('#nx').focus();
@@ -2779,6 +2810,7 @@ function applySRS(t,r,given,cls){
 
 /* ---------- Vokabeln: Zuordnen ---------- */
 function stepMatch(s){
+  s.ids=s.ids.filter(id=>!nyActive(id)); if(s.ids.length<2) return next();
   startChunk('Zuordnen',s.ids.length);
   const slots=shuffle(s.ids), chips=shuffle(s.ids), placed=new Set(); let sel=null;
   const render=()=>{
@@ -2817,6 +2849,7 @@ function waitTimer(s,sec,btnSel,cdSel){
   return ()=>clearInterval(iv);
 }
 function stepHW(s){
+  s.ids=s.ids.filter(id=>!nyActive(id)); if(!s.ids.length) return next();
   startChunk('Heft',s.ids.length); SES.hw=true;
   $('#app').innerHTML=head('Heft-Zeit',`<span class="pill">✍ ${s.ids.length} Wörter</span>`)+`<div class="panel">
     <p style="margin-top:0"><b>Schreib die englischen Wörter in dein Heft.</b> Erst wenn alle dastehen, klick auf „Fertig“.</p>
@@ -3313,8 +3346,9 @@ function renderPosition(after){
     ${icon('book',56)}<div class="mt">${pxText('WO SEID IHR IN ENGLISCH?',{s:3})}</div>
     <p class="mt">Tipp <b>2 oder 3 Vokabeln aus der letzten Englischstunde</b> ein – auf Deutsch oder Englisch. Ich finde heraus, auf welcher Seite ihr seid.</p>
     <div class="row center"><input id="w1" placeholder="Wort 1" style="width:200px"><input id="w2" placeholder="Wort 2" style="width:200px"><input id="w3" placeholder="Wort 3 (optional)" style="width:200px"></div>
-    <div class="row center mt">${back}<button class="btn green" id="pGo">SUCHEN ⏎</button></div><div id="pRes" class="mt"></div></div>`;
+    <div class="row center mt">${back}<button class="btn green" id="pGo">SUCHEN ⏎</button></div><div id="pRes" class="mt"></div>${nyPosHTML()}</div>`;
   $('#w1').focus();
+  nyPosBind(()=>renderPosition(after));
   $$('#w1,#w2,#w3').forEach((i,k,a)=>i.onkeydown=e=>{ if(e.key==='Enter'){ if(k<2&&!a[k+1].value) a[k+1].focus(); else find(); } });
   if($('#pSame')) $('#pSame').onclick=()=>{ S.position.setAt=today(); S.posLog.push({d:today(),page:S.position.page,m:'bestätigt'}); save(); cont(); };
   const find=()=>{
@@ -3341,9 +3375,10 @@ function renderPosition(after){
       $('#pOk').onclick=()=>{
         const old=S.position.page;
         S.position={page:p,setAt:today(),method}; S.posLog.push({d:today(),page:p,m:method,w:inputs.filter(Boolean)}); if(S.posLog.length>200) S.posLog=S.posLog.slice(-200);
+        const nyBack=nyOnPage(p)+nyOnWords(detectPage(inputs).res);
         save(); setScene();
         const added=getNew().length;
-        toast(`${added} neue Wörter warten auf dich`, old&&p>old?`Weiter auf Seite ${p}!`:`Stand: Seite ${p}`,'book');
+        toast(`${added} neue Wörter warten auf dich${nyBack?` (${nyBack} davon wieder zurück)`:''}`, old&&p>old?`Weiter auf Seite ${p}!`:`Stand: Seite ${p}`,'book');
         cont();
       };
     };
@@ -3487,6 +3522,7 @@ function admVocab(){
     <div class="row">Seite manuell setzen: <input type="number" id="vPg" min="193" max="232" value="${S.position.page||193}" style="width:100px"><button class="btn tiny" id="vPgSet">SETZEN</button></div>
     <div class="label mt">Verlauf</div>${pl.length?`<table class="small">${pl.map(p=>`<tr><td>${fmtDate(p.d)}</td><td>S. ${p.page}</td><td>${esc(p.m)}</td><td class="mut">${esc((p.w||[]).join(', '))}</td></tr>`).join('')}</table>`:'<p class="mut small">Noch keine Einträge.</p>'}
   </div>
+  ${nyAdminHTML()}
   <div class="panel mt"><div class="label">Übersprungene Seiten (werden nicht abgefragt)</div>
     ${S.exclude.length?S.exclude.map(([a,b],i)=>`<div class="row small">S. ${a}–${b} <button class="btn tiny red" data-exd="${i}">✕</button></div>`).join(''):'<p class="mut small">Keine.</p>'}
     <div class="row mt2">von <input type="number" id="exA" min="193" max="232" style="width:90px"> bis <input type="number" id="exB" min="193" max="232" style="width:90px"><button class="btn tiny" id="exAdd">HINZUFÜGEN</button></div>
@@ -3500,7 +3536,8 @@ function admVocab(){
     <p class="mut small">Ist eine Antwort eigentlich richtig: „Zulassen“ – sie zählt ab dann als ✓.</p>
     ${wrong.length?`<table class="small"><tr><th>Tag</th><th>Deutsch</th><th>Soll</th><th>Eingabe</th><th></th><th></th></tr>${wrong.map((l,i)=>{ const it=IDX[l.id]; const soll=l.m==='cloze'?clozeParts(it)?.target:it.en; return `<tr><td>${fmtDate(l.t)}</td><td>${esc(it.de)}</td><td>${esc(soll)}</td><td>${esc(l.g)}</td><td class="r-${l.r}">${SYM[l.r]}</td><td><button class="btn tiny" data-alt="${i}">ZULASSEN</button></td></tr>`; }).join('')}</table>`:'<p class="mut small">Keine.</p>'}
   </div>`;
-  $('#vPgSet').onclick=()=>{ const p=Math.max(193,Math.min(232,+$('#vPg').value|0)); S.position={page:p,setAt:today(),method:'Admin'}; S.posLog.push({d:today(),page:p,m:'Admin'}); save(); toast('Seite gesetzt'); admVocab(); };
+  $('#vPgSet').onclick=()=>{ const p=Math.max(193,Math.min(232,+$('#vPg').value|0)); S.position={page:p,setAt:today(),method:'Admin'}; S.posLog.push({d:today(),page:p,m:'Admin'}); nyOnPage(p); save(); toast('Seite gesetzt'); admVocab(); };
+  nyAdminBind(admVocab);
   $$('[data-exd]').forEach(b=>b.onclick=()=>{ S.exclude.splice(+b.dataset.exd,1); save(); admVocab(); });
   $('#exAdd').onclick=()=>{ const a=+$('#exA').value, b=+$('#exB').value; if(!(a>=193&&b>=a&&b<=232)) return toast('Seiten prüfen (193–232)'); S.exclude.push([a,b]); save(); admVocab(); };
   $$('[data-ap]').forEach(b=>b.onclick=()=>{ S.approved[b.dataset.ap]=true; save(); admVocab(); });
@@ -4555,7 +4592,7 @@ function buildReport(from,to){
   });
   L.push('',`Summe aktiv: **${Math.round(act/60)} min** · geschafft: **${done}/${days.length}** · Serie ${st.cur} (Rekord ${st.best}) · Schilde ${st.shields} · Level ${li.level} (${S.xp} XP)`,'');
   const err=introduced().filter(id=>S.cards[id].err).slice(0,25);
-  L.push('## Vokabeln','',`Im Training: ${introduced().length} · fällig heute: ${getDue().length} · Fehlerkarten: ${introduced().filter(id=>S.cards[id].err).length} · Schulstand: Seite ${S.position.page||'–'} (${S.position.page?unitLabel(S.position.page):'–'})`,'');
+  L.push('## Vokabeln','',`Im Training: ${introduced().length} · fällig heute: ${getDue().length} · Fehlerkarten: ${introduced().filter(id=>S.cards[id].err).length} · Schulstand: Seite ${S.position.page||'–'} (${S.position.page?unitLabel(S.position.page):'–'}) · zurückgestellt („hatten wir noch nicht“): ${nyList().length}`,'');
   if(err.length){ L.push('Fehlerkarten (Deutsch → Englisch, letzte falsche Eingabe):'); err.forEach(id=>L.push(`- ${IDX[id]?.de||id} → **${IDX[id]?.en||''}** (${S.cards[id].lastWrong||'–'})`)); L.push(''); }
   L.push('## Grammatik','');
   Object.keys(SKILLS).filter(skillAvail).forEach(k=>{ const s=skill(k); L.push(`- ${SKILLS[k].name}: Stufe ${TIERS[s.tier][0]} · ${s.n} Runden · zuletzt ${s.last?fmtDate(s.last):'–'}`); });
@@ -6160,6 +6197,7 @@ function parOverview(){
   if(v.n>=10&&sub3/v.n>.35) att.push(['err',`Viele substanzielle Vokabelfehler (${pct(sub3,v.n)}) – Wörter wirklich unbekannt`,'err']);
   if(!S.settings.myTime) att.push(['blue',`${esc(S.player)} hat noch keine eigene Lernzeit gewählt (Lager → Lernzeit)`,null]);
   if(S.position.page&&(!S.position.setAt||diffDays(S.position.setAt,t)>14)) att.push(['blue','Buchseite seit über 2 Wochen nicht aktualisiert','stoff:vok']);
+  const nyAtt=nyAttention(w.from); if(nyAtt) att.push(['orange',nyAtt,'stoff:vok']);
   const hist=parDaysSVG(14);
   $('#adm').innerHTML=`
   <div class="kpis">
@@ -6219,7 +6257,7 @@ function parErrors(){
   <div class="pgrid2 mt">
     <section class="pp"><div class="ph">Problemwörter <span class="grow"></span><span class="hint2">mind. 2× nicht gewusst</span></div><div class="pbody">
       ${prob.length?`<table class="pt"><tr><th>Deutsch</th><th>Soll</th><th>zuletzt</th><th>Art</th><th></th></tr>${prob.map(o=>{ const it=IDX[o.id]; if(!it) return ''; const l=o.last;
-        return `<tr><td>${esc(it.de)}</td><td><b>${esc(it.en)}</b></td><td>${l?esc(l.g||'(leer)'):''}</td><td>${Object.keys(o.cls).map(c=>`<span class="clsTag c${c}">${c}</span>`).join(' ')} <span class="mut">${o.bad}/${o.n}</span></td>
+        return `<tr><td>${esc(it.de)}</td><td><b>${esc(it.en)}</b></td><td>${l?esc(l.g||'(leer)'):''}</td><td>${Object.keys(o.cls).map(c=>`<span class="clsTag c${c}">${c}</span>`).join(' ')} <span class="mut">${o.bad}/${o.n}</span>${nyActive(o.id)?' <span class="clsTag cNY">noch nicht gehabt</span>':''}</td>
         <td>${l&&l.g&&l.cls!=='N'?`<button class="pbtn small" data-alt="${esc(o.id)}" data-g="${esc(l.g)}" data-m="${l.m}" title="Diese Eingabe künftig als richtig zählen">zulassen</button>`:''}</td></tr>`; }).join('')}</table>`:'<div class="mut">Keine – gut so.</div>'}
     </div></section>
     <section class="pp"><div class="ph">Verwechslungen</div><div class="pbody">
@@ -6572,8 +6610,94 @@ function pcDraw4(){
   pcPortal4(c,PC4.oy,'#ff9124','','front'); pcPortal4(c,PC4.by,'#2aa8ff','','front');
 }
 
+/* ---------- „Hatten wir noch nicht“ (0.4.2) ----------
+   Felix stellt Vokabeln zurück, die im Unterricht noch nicht dran waren.
+   S.notYet[id] = {at, page, pos, how:'einzeln'|'rest', rel?, relHow?}   (je Fach, wird synchronisiert)
+   aktiv = ohne rel. Die Lernkarte wird gelöscht; nach der Freigabe kommt das Wort wieder als neues Wort.
+   Rückkehr: Wort von der aktuellen Buchseite (page >= pos) → automatisch, sobald eine spätere Seite
+   eingegeben wird. Wort von einer früheren Seite (übersprungen?) → erst nach Freigabe durch Felix
+   („Wo seid ihr?“), die Eltern (06 Lernstoff → Vokabeln) oder wenn Felix es bei „Wo seid ihr?“ eintippt.
+   Sperre: Wörter, die Felix an einem späteren Tag als dem Einführungstag schon gewusst hat, lassen sich
+   nicht zurückstellen (dann hatte er sie). */
+function nyMap(){ if(!S.notYet) S.notYet={}; return S.notYet; }
+function nyActive(id){ const e=(S.notYet||{})[id]; return !!(e&&!e.rel); }
+function nyList(){
+  return Object.entries(S.notYet||{}).filter(([id,e])=>e&&!e.rel&&IDX[id]).map(([id,e])=>Object.assign({id},e))
+    .sort((a,b)=>IDX[a.id]._i-IDX[b.id]._i);
+}
+function nyAuto(e){ return (e.page||0)>=(e.pos||0); }
+function nyKnown(id){
+  const c=S.cards[id]; if(!c) return null;
+  const hit=S.log.filter(l=>l.id===id&&l.m!=='heft'&&(l.r==='ok'||l.r==='half')&&l.t&&l.t>(c.intro||'')).pop();
+  if(hit) return hit.t;
+  if((c.ivl||0)>=4) return c.last||'';
+  return null;
+}
+function nyMark(id,how){
+  const it=IDX[id]; if(!it) return null;
+  const m=nyMap(), cp=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+  const undo={id, prev:cp(m[id]), card:cp(S.cards[id])};
+  m[id]={at:today(), page:it.page, pos:S.position.page||it.page, how};
+  delete S.cards[id];
+  return undo;
+}
+function nyUndo(u){ if(!u) return; const m=nyMap(); if(u.prev) m[u.id]=u.prev; else delete m[u.id]; if(u.card) S.cards[u.id]=u.card; }
+function nyRelease(ids,how){
+  const m=nyMap(); let n=0;
+  ids.forEach(id=>{ const e=m[id]; if(e&&!e.rel){ e.rel=today(); e.relHow=how; n++; } });
+  return n;
+}
+/* übrige Wörter derselben Buchseite nach diesem (Reihenfolge wie im Buch) – nur solche, die noch nicht
+   im Training sind (oder erst heute dazukamen): Wiederholungswörter lassen sich nur einzeln zurückstellen */
+function nyRestOfPage(id){
+  const it=IDX[id]; if(!it) return [];
+  return REG().items.filter(x=>x.page===it.page&&IDX[x.id]._i>it._i&&!nyActive(x.id)&&!excludedPage(x.page)
+    &&(!S.cards[x.id]||S.cards[x.id].intro===today())&&nyKnown(x.id)===null).map(x=>x.id);
+}
+function nyOnPage(p){ return nyRelease(nyList().filter(e=>nyAuto(e)&&p>e.page).map(e=>e.id),'Seite'); }
+function nyOnWords(res){
+  const ids=[]; (res||[]).forEach(r=>{ if(r.ids&&r.ids.length<=3) r.ids.forEach(id=>{ if(nyActive(id)) ids.push(id); }); });
+  return nyRelease(ids,'Wort');
+}
+function nyInit(){ const m=nyMap(), lim=addDays(today(),-60); for(const [id,e] of Object.entries(m)) if(!e||(e.rel&&e.rel<lim)) delete m[id]; }
+
+/* Felix: Liste auf „Wo seid ihr?“ */
+function nyPosHTML(){
+  const L=nyList(); if(!L.length) return '';
+  const by={}; L.forEach(e=>{ (by[IDX[e.id].page] ||= []).push(e); });
+  return `<div class="inset mt nyPos" style="text-align:left"><div><b>Noch nicht gehabt (${L.length})</b> – tipp an, was ihr inzwischen hattet:</div>
+    ${Object.entries(by).map(([pg,a])=>`<div class="mt2"><span class="small">S. ${pg}:</span> ${a.map(e=>`<button class="wordtag nyChip" data-nyr="${esc(e.id)}" title="${esc(IDX[e.id].de)}">${esc(IDX[e.id].en)}</button>`).join('')}
+      <button class="btn tiny" data-nypg="${pg}">S. ${pg}: ALLE GEHABT</button></div>`).join('')}
+  </div>`;
+}
+function nyPosBind(redraw){
+  $$('[data-nyr]').forEach(b=>b.onclick=()=>{ const id=b.dataset.nyr; nyRelease([id],'Felix'); save(); toast(`„${IDX[id].en}“ kommt wieder ins Training`); redraw(); });
+  $$('[data-nypg]').forEach(b=>b.onclick=()=>{ const pg=+b.dataset.nypg, n=nyRelease(nyList().filter(e=>IDX[e.id].page===pg).map(e=>e.id),'Felix'); save(); toast(`${n} Wörter kommen wieder ins Training`); redraw(); });
+}
+
+/* Eltern: 06 Lernstoff → Vokabeln */
+function nyAdminHTML(){
+  const L=nyList(), relN=Object.values(S.notYet||{}).filter(e=>e&&e.rel&&e.rel>=addDays(today(),-30)).length;
+  return `<div class="panel mt"><div class="label">Hatten wir noch nicht (${L.length})</div>
+    <p class="mut small">${esc(S.player)} hat diese Wörter als „im Unterricht noch nicht dran“ zurückgestellt. Wörter von der damals aktuellen Seite kommen automatisch zurück, sobald eine spätere Seite eingegeben wird. Wörter von früheren Seiten (übersprungen?) bleiben draußen, bis sie hier oder von ${esc(S.player)} freigegeben werden.${relN?` Letzte 30 Tage: ${relN} wieder im Training.`:''}</p>
+    ${L.length?`<table class="small"><tr><th>S.</th><th>Englisch</th><th>Deutsch</th><th>seit</th><th>Art</th><th></th></tr>${L.map(e=>{ const it=IDX[e.id];
+      return `<tr><td>${it.page}</td><td><b>${esc(it.en)}</b></td><td>${esc(it.de)}</td><td>${fmtDate(e.at)}</td><td>${nyAuto(e)?'aktuelle Seite':'<span class="flag">frühere Seite</span>'}${e.how==='rest'?' · Rest der Seite':''}</td><td><button class="btn tiny" data-nyb="${esc(e.id)}">ZURÜCK INS TRAINING</button></td></tr>`; }).join('')}</table>
+      <button class="btn tiny mt2" id="nyAll">ALLE ZURÜCK INS TRAINING</button>`:'<p class="mut small">Keine.</p>'}
+  </div>`;
+}
+function nyAdminBind(redraw){
+  $$('[data-nyb]').forEach(b=>b.onclick=()=>{ nyRelease([b.dataset.nyb],'Eltern'); save(); redraw(); });
+  if($('#nyAll')) $('#nyAll').onclick=()=>{ const n=nyRelease(nyList().map(e=>e.id),'Eltern'); save(); toast(`${n} Wörter wieder im Training`); redraw(); };
+}
+function nyAttention(fromDay){
+  const L=nyList(), old=L.filter(e=>!nyAuto(e)).length, wk=L.filter(e=>e.at>=fromDay).length;
+  if(!old&&wk<10) return null;
+  return `${L.length} Wörter als „hatten wir noch nicht“ zurückgestellt${old?`, davon ${old} von früheren Seiten`:''} – kurz prüfen`;
+}
+
 function v4Adopt(){
   tasksInit(); S.grammar.topicOverride=S.grammar.topicOverride||{};
+  try{ nyInit(); }catch(e){ console.warn('nyInit',e); }
   try{ gr4Init(); }catch(e){ console.warn('gr4Init',e); }
   if(REG().items&&REG().items.length&&Object.keys(IDX).length){ try{ dgMigrate(); }catch(e){ console.warn('dgMigrate',e); } }
 }
