@@ -637,6 +637,10 @@ body.v4 .hud4 .v,body.v4 .ring-time,body.v4 .chk4 .hd .n,body.v4 .combo-pill,bod
 body.v4 .hud4 .v{font-size:21px;letter-spacing:.01em}
 body.v4 .ring-time{font-size:56px}
 .chip4 img{width:26px;height:26px}
+/* 0.4.3 */
+.clsTag.cST{background:#ff8a3d;color:#2a1000}
+body.v4 .fastnote{margin-top:10px;padding:8px 12px;border:2px dashed #f2c14e;border-radius:6px;background:rgba(242,193,78,.1);color:var(--w-ink);font-size:16px}
+.hwlist .hwex{font-size:17px;font-weight:600;margin-top:4px;font-style:italic}
 body.par4{
   --ink:#e8eef4; --muted:#93a3b4; --faint:#62717f;
   --glass:rgba(9,13,18,.74); --glass2:rgba(16,22,30,.82); --glass3:rgba(24,32,42,.9);
@@ -865,6 +869,21 @@ body.par4 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.par4 .kv{font-size:21px}
 body.par4 table.pt,body.par4 #adm table{font-size:12px;display:block;overflow-x:auto}
 body.par4 .bpcard .bpwm{display:none}}
+body.par4 .ptc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:rgba(5,9,13,.45)}
+body.par4 .ptc.auto{border-color:rgba(255,145,36,.45);box-shadow:inset 3px 0 0 var(--porange)}
+body.par4 .ptc.start,body.par4 .ptc.eigen{box-shadow:inset 3px 0 0 var(--pblue)}
+body.par4 .ptc.done{opacity:.8}
+body.par4 .ptc .why{color:var(--porange);margin-top:4px}
+body.par4 .ptc summary{cursor:pointer;margin-top:6px;color:var(--muted);font-size:12.5px}
+body.par4 .ptc .guide{white-space:pre-wrap;font-size:14px;line-height:1.5;margin:8px 0}
+body.par4 .ptc .ptex{margin:6px 0 4px 18px;padding:0;font-size:14px;line-height:1.5}
+body.par4 .ptc .ptex li{margin-bottom:4px}
+body.par4 .ptc .sol{display:inline-block;margin-left:8px}
+body.par4 .ptc .sol summary{display:inline;margin:0}
+body.par4 .ptc .ptdo{flex-wrap:wrap;gap:6px}
+body.par4 .ok{color:var(--pok)}
+body.par4 .warnc{color:var(--porange)}
+body.par4 .mb2{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1356,8 +1375,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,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';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.2';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-19 23:45';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.3';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-20 20:00';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -1383,7 +1402,8 @@ function speak(t){ try{ const u=new SpeechSynthesisUtterance(String(t).replace(/
 const WC_SUBJ_KEYS=['position','posLog','exclude','cards','extraAlt','approved','grammar','mobs','notYet'];
 const WC_SUBJECTS={ en:{name:'Englisch', lang:'en-GB', book:'Green Line 3 G9 (Klett)'},
                     fr:{name:'Französisch', lang:'fr-FR', book:'Découvertes Série jaune 1 (Klett)', planned:true} };
-const WC_DAY_ADD=['active','typed','ok','half','hw','gr','grOk','gold','goldAcc','mini','readMin','fast'];
+const WC_DAY_ADD=['active','typed','ok','half','hw','gr','grOk','gold','goldAcc','mini','readMin','fast','grFast'];
+const WC_DAY_OR=['done','sessionDone'];   // 0.4.3: ein erledigter Tag fällt beim Zusammenführen nie zurück
 const WC_LOG_CAPS={lootLog:200, goldLog:400, log:800, sessions:300, heft:400, posLog:200, errLog:800, rewardLog:300, reading:300, summaries:200};
 
 function wcIsObj(x){ return x!==null && typeof x==='object' && !Array.isArray(x); }
@@ -1458,6 +1478,7 @@ function wcRule(p){
   const n=p.length, last=p[n-1];
   if(n===1&&['gold','xp','daysDone'].includes(last)) return 'add';
   if(n===3&&p[0]==='days'&&WC_DAY_ADD.includes(last)) return 'add';
+  if(n===3&&p[0]==='days'&&WC_DAY_OR.includes(last)) return 'or';
   if(n===5&&p[0]==='subjects'&&p[2]==='mobs'&&(last==='won'||last==='lost')) return 'add';
   if(n===4&&p[0]==='shop'&&p[1]==='items'&&last==='stock') return 'add';
   if(n===3&&p[0]==='rewards'&&last==='fired') return 'add';
@@ -1484,6 +1505,8 @@ function wcIdOf(e){ return wcIsObj(e)?(e._id!==undefined?e._id:(e.id!==undefined
 function wcMergeVal(base,a,b,path,ctx){
   // Zähler: immer Differenzen addieren (auch wenn beide Seiten zufällig gleich viel dazubekommen haben)
   if(typeof a==='number'&&typeof b==='number'&&wcRule(path)==='add') return a+b-(typeof base==='number'?base:0);
+  // 0.4.3: „erledigt“ gilt, sobald ein Gerät es gemeldet hat (auch gegen einen veralteten Stand mit false)
+  if((a!==undefined||b!==undefined)&&wcRule(path)==='or') return !!(a||b);
   if(wcEq(a,b)){
     // gleiche Änderung auf beiden Seiten: bei Objekten trotzdem einzeln zusammenführen (Zähler darin!)
     if(base===undefined||wcEq(a,base)||a===null||typeof a!=='object') return wcClone(a);
@@ -1567,6 +1590,91 @@ function wcReplayStreak(st0, days, excluded, created, todayStr, bonus){
   return st;
 }
 
+/* ---------- 0.4.3: Serie über den ganzen Verlauf ----------
+   Startpunkt (streak.anchor): Stand zu Beginn von anchor.d. Ohne Korrektur von Hand ist das der erste
+   Tag (created) mit Serie 0 und 1 Schild. Gerechnet wird aus days (done), excluded (Frei-Tage) und den
+   Schilden (Start, 7er-Serie, 3 freiwillige Frei-Tage, Totems mit Datum). Die Bestmarke sinkt nie.
+   Rückgabe {streak, gone[] (Tage, deren Abbruch entfallen ist)} oder null ohne Startpunkt. */
+function wcStreakCalc(state, todayStr){
+  const old=state.streak||{}, an=old.anchor; if(!an||!an.d) return null;
+  const days=state.days||(state.days={}), ex=state.excluded||{};
+  const st={cur:an.cur||0, best:an.best||0, lastDone:an.lastDone||null, shields:an.shields===undefined?1:an.shields, vol:an.vol||0};
+  st.shields=Math.min(3,st.shields+(an.tot||0));                      // Totems ohne Datum (vor 0.4.3)
+  const tot={}; (old.totems||[]).forEach(t=>{ if(t&&t.d&&t.d>=an.d) tot[t.d]=(tot[t.d]||0)+1; });
+  const brokeBefore=Object.keys(days).filter(d=>d>=an.d&&days[d]&&days[d].broke);
+  const count=d=>{
+    st.cur++; st.best=Math.max(st.best,st.cur); st.lastDone=d;
+    if(ex[d]){ st.vol++; if(st.vol%3===0&&st.shields<2) st.shields++; }
+    if(st.cur%7===0&&st.shields<2) st.shields++;
+  };
+  const y=wcAddDays(todayStr,-1);
+  let d=an.d, guard=0;
+  while(d<=y && guard++<4000){
+    if(tot[d]) st.shields=Math.min(3,st.shields+tot[d]);
+    const rec=days[d];
+    if(rec){ delete rec.shield; delete rec.broke; }
+    if(rec&&rec.done){ if(st.lastDone!==d) count(d); }
+    else if(ex[d]){}
+    else if(st.cur>0&&st.shields>0){ st.shields--; (days[d]||(days[d]=wcNewDay())).shield=true; }
+    else if(st.cur>0){ st.cur=0; (days[d]||(days[d]=wcNewDay())).broke=true; }
+    d=wcAddDays(d,1);
+  }
+  if(todayStr>=an.d){
+    if(tot[todayStr]) st.shields=Math.min(3,st.shields+tot[todayStr]);
+    if(days[todayStr]&&days[todayStr].done&&st.lastDone!==todayStr) count(todayStr);
+  }
+  st.checkedThrough=y>=an.d?y:wcAddDays(an.d,-1);
+  st.best=Math.max(st.best,old.best||0);
+  const streak=Object.assign({},old,st);
+  return {streak, gone:brokeBefore.filter(x=>!(days[x]&&days[x].broke))};
+}
+/* Startpunkt wählen: der zuletzt gesetzte gewinnt */
+function wcPickAnchor(...sts){
+  let best=null; for(const s of sts){ const a=s&&s.anchor; if(a&&a.d&&(!best||(a.at||'')>(best.at||''))) best=a; }
+  return best?wcClone(best):null;
+}
+/* Nachrechnen auf diesem Gerät (z. B. nach Frei-Tag im Nachhinein): entfällt dadurch ein Abbruch und
+   steigt die Serie, wird „Serie wiederhergestellt“ vermerkt (Hinweis für das Kind, auf allen Geräten). */
+function wcStreakRecalc(state, todayStr, nowIso){
+  const before=(state.streak&&state.streak.cur)||0, r=wcStreakCalc(state,todayStr); if(!r) return null;
+  state.streak=r.streak;
+  const restored=!!(r.gone.length&&r.streak.cur>before);
+  if(restored) state.streak.restored={at:nowIso, cur:r.streak.cur, d:r.gone};
+  return {before, after:r.streak.cur, gone:r.gone, restored};
+}
+/* Beim Öffnen: Tage mit Abschluss-Zeitstempel, aber done:false (Folge des Fehlers bis 0.4.2), wieder als
+   erledigt werten; eine Frei-Markierung auf genau diesem Tag entfällt (war ein Notbehelf). Fehlt der
+   Startpunkt, wird er angelegt (erster Tag; bei früherer Korrektur von Hand: heute mit dem jetzigen Stand).
+   Danach Serie nachrechnen. Rückgabe {repaired[], unfree[], anchored, before, after, gone[]} */
+function wcStreakMigrate(state, todayStr, nowIso){
+  const st=state.streak||(state.streak={cur:0,best:0,lastDone:null,shields:1}), days=state.days||(state.days={});
+  const out={repaired:[],unfree:[],anchored:false,before:st.cur||0,after:st.cur||0,gone:[]};
+  for(const d of Object.keys(days).sort()){
+    const r=days[d]; if(!r||!r.doneAt||r.done) continue;
+    r.done=true; r.sessionDone=true; out.repaired.push(d);
+    if(state.excluded&&state.excluded[d]){ delete state.excluded[d]; out.unfree.push(d); }
+  }
+  if(!st.anchor){
+    const tot=(state.inv&&state.inv.fx&&state.inv.fx.totemUsed)||0;
+    // Stand beibehalten: ab dem ersten noch nicht geprüften Tag mit der gespeicherten Serie weiterrechnen
+    const keep=how=>({d:st.checkedThrough?wcAddDays(st.checkedThrough,1):todayStr, at:'2000-01-02T00:00:00.000Z', cur:st.cur||0, best:st.best||0,
+      shields:st.shields===undefined?1:st.shields, vol:st.vol||0, lastDone:st.lastDone||null, how});
+    const first={d:state.created||todayStr, at:'2000-01-01T00:00:00.000Z', cur:0, best:0, shields:1, vol:0, lastDone:null, tot, how:'erster Tag'};
+    if(st.manual) st.anchor=keep('Stand bei Umstellung (frühere Korrektur von Hand)');
+    else {
+      // Erklärt der Verlauf die gespeicherte Serie nicht (Ergebnis kleiner), bleibt der gespeicherte Stand Grundlage
+      const probe=wcStreakCalc({days:wcClone(days)||{}, excluded:state.excluded||{}, streak:{anchor:first,best:0}},todayStr);
+      st.anchor=(probe&&probe.streak.cur>=(st.cur||0))?first:keep('Stand bei Umstellung (Verlauf erklärt die Serie nicht)');
+    }
+    out.anchored=true;
+  }
+  if(!out.repaired.length&&!out.anchored) return out;
+  const r=wcStreakCalc(state,todayStr);
+  if(r){ state.streak=r.streak; out.after=r.streak.cur; out.gone=r.gone;
+    if(out.after>out.before&&(r.gone.length||out.repaired.length)) state.streak.restored={at:nowIso, cur:out.after, d:r.gone.length?r.gone:out.repaired}; }
+  return out;
+}
+
 /* ---------- Zwei Stände zusammenführen ----------
    base = letzter gemeinsamer Stand, a = dieses Gerät, b = Server
    Ergebnis: {state, notes[]} */
@@ -1590,13 +1698,30 @@ function wcMerge(base, a, b, opt={}){
     ['doneAt','doneGold','doneXp','doneDev','chestGold'].forEach(k=>{ if(winner[k]!==undefined) m.days[d][k]=winner[k]; });
     notes.push(`Tag ${d} war auf zwei Geräten abgeschlossen – Belohnung nur einmal gezählt.`);
   }
+  // 1b) 0.4.3: erledigt bleibt erledigt – auch wenn ein Gerät mit altem Stand (oder 0.4.2) den ganzen Tag überschreibt
+  for(const d of Object.keys(m.days)){
+    const r=m.days[d]; if(!wcIsObj(r)) continue;
+    for(const k of WC_DAY_OR) if(!r[k]&&[bd[d],ad[d],bdd[d]].some(x=>x&&x[k])) r[k]=true;
+  }
   // 2) Serie
   const sb=base.streak, sa=a.streak, sB=b.streak;
-  if(sb&&sa&&sB&&!wcEq(sa,sb)&&!wcEq(sB,sb)){
+  const anc=wcPickAnchor(sb,sa,sB);
+  if(anc&&m.streak){
+    // 0.4.3: immer über den ganzen Verlauf nachrechnen (Frei-Tage im Nachhinein, Tage von anderen Geräten)
+    m.streak.anchor=anc;
+    const rs=[sa&&sa.restored,sB&&sB.restored].filter(Boolean).sort((x,y)=>(y.at||'')<(x.at||'')?-1:1);
+    if(rs.length) m.streak.restored=wcClone(rs[0]);
+    const r=wcStreakCalc(m,todayStr); m.streak=r.streak;
+    const known=Math.max((sa&&sa.cur)||0,(sB&&sB.cur)||0);
+    if(r.gone.length&&m.streak.cur>known) m.streak.restored={at:opt.now||new Date().toISOString(), cur:m.streak.cur, d:r.gone};
+  }
+  else if(sb&&sa&&sB&&!wcEq(sa,sb)&&!wcEq(sB,sb)){
     const ma=sa.manual||0, mb=sB.manual||0, m0=sb.manual||0;
     if(ma>m0||mb>m0) m.streak=wcClone(ma>=mb?sa:sB);
     else { const tu=x=>(x&&x.inv&&x.inv.fx&&x.inv.fx.totemUsed)||0; m.streak=wcReplayStreak(sb, m.days, m.excluded||{}, m.created, todayStr, tu(m)-tu(base)); }
   }
+  // Bestmarke sinkt nie
+  if(m.streak) m.streak.best=Math.max(m.streak.best||0,(sa&&sa.best)||0,(sB&&sB.best)||0,(sb&&sb.best)||0);
   // 3) Gold nie negativ
   if(typeof m.gold==='number'&&m.gold<0){
     const open=((m.shop&&m.shop.orders)||[]).filter(o=>o.status==='offen').reverse();
@@ -2417,6 +2542,7 @@ function addGold(n,why){
 
 /* ---------- Serie ---------- */
 function processStreak(){
+  if(S.streak&&S.streak.anchor) return streakDaily();
   const st=S.streak, y=addDays(today(),-1);
   let d=addDays(st.checkedThrough||y,1);
   while(d<=y){
@@ -2602,6 +2728,8 @@ function startSession(mode){
     let pool=[...new Set([...nw,...due.filter(id=>S.cards[id]?.err),...due])];
     pool=pool.concat(shuffle(introduced().filter(id=>!pool.includes(id)))).slice(0,S.settings.hwWords);
     st.push({k:'title',ic:'book',t:'BLOCK C: HEFT-ZEIT',sub:'Schreib in dein Heft. Danach vergleichst du selbst – ehrlich!'});
+    const stub=stubForMission(); if(stub.length) st.push({k:'hw',ids:stub,stub:true});
+    pool=pool.filter(id=>!stub.includes(id));
     if(pool.length) chunk(shuffle(pool),5).forEach(c=>st.push({k:'hw',ids:c}));
     if(availSkills().some(s=>s==='if1'||s==='if2')) st.push({k:'grheft'});
     if(Math.random()*100<S.settings.heftProb) st.push({k:'heft'});
@@ -2852,18 +2980,18 @@ function stepHW(s){
   s.ids=s.ids.filter(id=>!nyActive(id)); if(!s.ids.length) return next();
   startChunk('Heft',s.ids.length); SES.hw=true;
   $('#app').innerHTML=head('Heft-Zeit',`<span class="pill">✍ ${s.ids.length} Wörter</span>`)+`<div class="panel">
-    <p style="margin-top:0"><b>Schreib die englischen Wörter in dein Heft.</b> Erst wenn alle dastehen, klick auf „Fertig“.</p>
-    <ol class="hwlist">${s.ids.map(id=>`<li>${esc(IDX[id].de)}</li>`).join('')}</ol>
+    <p style="margin-top:0">${s.stub?'<b>Diese Wörter wollen nicht sitzen.</b> Schreib jedes Wort und den ganzen Beispielsatz in dein Heft (die Lücke füllst du selbst).':'<b>Schreib die englischen Wörter in dein Heft.</b>'} Erst wenn alle dastehen, klick auf „Fertig“.</p>
+    <ol class="hwlist">${s.ids.map(id=>`<li>${s.stub?stubHwItem(id):esc(IDX[id].de)}</li>`).join('')}</ol>
     <div class="row mt"><span class="mut small" id="cd"></span><span class="sp"></span><button class="btn green" id="done" disabled>FERTIG ✍</button></div></div>`;
   bindQuit(); SES.hw=true;
-  const stop=waitTimer(s,4*s.ids.length,'#done','#cd');
+  const stop=waitTimer(s,(s.stub?20:4)*s.ids.length,'#done','#cd');
   $('#done').onclick=()=>{ stop(); rate(); };
   const rate=()=>{
     const res={};
     const draw=()=>{
       $('#app').innerHTML=head('Heft · Selbstkontrolle')+`<div class="panel">
         <p style="margin-top:0">Vergleiche mit deinem Heft – <b>ehrlich</b>. Buchstabe für Buchstabe.</p>
-        <ol class="hwlist">${s.ids.map(id=>`<li><span>${esc(IDX[id].de)} → <span class="en">${esc(IDX[id].en)}</span></span>
+        <ol class="hwlist">${s.ids.map(id=>`<li><span>${esc(IDX[id].de)} → <span class="en">${esc(IDX[id].en)}</span>${s.stub?stubHwSol(id):''}</span>
           <span class="rate">${['ok','half','x'].map(r=>`<button class="${r} ${res[id]===r?'on':''}" data-id="${id}" data-r="${r}">${SYM[r]}</button>`).join('')}</span></li>`).join('')}</ol>
         <p class="mut small">✓ richtig geschrieben · ○ kleiner Fehler · × falsch / nicht gewusst. XP gibt's fürs Mitmachen, nicht fürs ✓.</p>
         <div class="row"><span class="sp"></span><button class="btn green" id="nx" ${Object.keys(res).length<s.ids.length?'disabled':''}>WEITER ▶</button></div></div>`;
@@ -2872,6 +3000,7 @@ function stepHW(s){
       $('#nx').onclick=()=>{
         const tom=addDays(today(),1);
         s.ids.forEach(id=>{ const c=S.cards[id], r=res[id]; if(!c) return; if(r==='half'&&c.due>tom) c.due=tom; if(r==='x'){ c.due=tom; c.ivl=1; c.err=true; c.lastWrong='(im Heft falsch)'; } S.log.push({t:today(),id,m:'heft',g:'',r}); });
+        if(s.stub) stubHeftDone(s.ids);
         dayRec().hw+=s.ids.length; addXP(4*s.ids.length); endChunk(); save(); next();
       };
     };
@@ -2896,7 +3025,8 @@ function stepGr(s){
       <div id="mobbox">${s.boss?bossBox(s,j,res):mob(it.risk,64)}</div></div>`;
     $('#app').innerHTML=head(label,`<span class="pill">${j+1}/${s.items.length}</span>`)+`<div class="panel card">${top}<div id="gq" class="mt"></div><div id="gfb"></div></div>`;
     bindQuit(); compassHook(it);
-    const done=r=>{ res.push(r); grResult(it,fr,r,sk); grFeedback(it,fr,r,()=>{ j++; show(); }); };
+    const t0=Date.now(), a0=SES.active;
+    const done=r=>{ res.push(r); grTimeCheck(r,t0,a0); grResult(it,fr,r,sk); grFeedback(it,fr,r,()=>{ j++; show(); }); };
     ({choose:grqChoose,typeId:grqType,ifwhen:grqIfWhen,form:grqForm,formOne:grqForm,transform:grqForm,craft:grqCraft,error:grqError,translate:grqTranslate,rpick:grqRPick,rtype:grqRType,rerr:grqRErr,rtrans:grqRTrans,pchoose:grqU2Choose,qchoose:grqU2Choose,pform:grqU2Form,qform:grqU2Form,perr:grqU2Err,qerr:grqU2Err,ptrans:grqPTrans,dict:grqDict,halves:grqHalves,swap:grqSwap})[it.fmt](it,fr,done);
   };
   const finish=()=>{
@@ -2925,9 +3055,9 @@ function grResult(it,fr,r,sk){
   const code=r.code||it.risk;
   statGr(today(),code,r.r==='ok');
   S.mobs[it.risk] ||= {won:0,lost:0};
-  if(r.r==='ok'){ rec.grOk++; SES.grOk++; addXP(6); S.mobs[it.risk].won++; mobLoot(); SES.mobsWon[it.risk]=(SES.mobsWon[it.risk]||0)+1;
-    if(rec.goldAcc<S.settings.goldAccCap){ rec.goldAcc++; addGold(1,'Grammatik richtig'); } }
-  else { addXP(r.r==='half'?3:1); S.mobs[it.risk].lost++; SES.mobsLost[it.risk]=(SES.mobsLost[it.risk]||0)+1;
+  if(r.r==='ok'){ rec.grOk++; SES.grOk++; if(!r.fast) addXP(6); S.mobs[it.risk].won++; if(!r.fast) mobLoot(); SES.mobsWon[it.risk]=(SES.mobsWon[it.risk]||0)+1;
+    if(!r.fast&&rec.goldAcc<S.settings.goldAccCap){ rec.goldAcc++; addGold(1,'Grammatik richtig'); } }
+  else { if(!r.fast) addXP(r.r==='half'?3:1); S.mobs[it.risk].lost++; SES.mobsLost[it.risk]=(SES.mobsLost[it.risk]||0)+1;
     S.grammar.errLog.push({t:today(),lv:1,code,sk,fr:it.fr||it.uf||it.rf||it.pt||'',fmt:it.fmt,given:r.given||'',sol:r.sol||''}); if(S.grammar.errLog.length>800) S.grammar.errLog=S.grammar.errLog.slice(-800); }
   save();
 }
@@ -2945,7 +3075,7 @@ function grFeedback(it,fr,r,cont){
     h=`<div class="fb ${r.r}"><b class="big">${r.r==='half'?'○ Fast!':'× Leider nicht.'}</b>${r.given?` Deine Antwort: <i>${esc(r.given)}</i>`:''}
       <div class="mt2">Richtig: <b>${esc(r.sol||'')}</b></div>${extra}<div class="mt2">💡 ${rule}</div>${typeRule}</div>`;
   }
-  $('#gfb').innerHTML=h+`<div class="row center mt"><button class="btn green" id="gnx">WEITER ▶</button></div>`;
+  $('#gfb').innerHTML=h+grFastHint(r)+`<div class="row center mt"><button class="btn green" id="gnx">WEITER ▶</button></div>`;
   $('#gnx').onclick=cont; setTimeout(()=>{ const b=$('#gnx'); if(b) b.focus(); },50);
 }
 function typeTag(t){ return `<span class="typetag t${t}">Typ ${t}${t===1?' · wahrscheinlich':' · unwahrscheinlich'}</span>`; }
@@ -3586,12 +3716,12 @@ function admFree(){
   </div>`;
   const shift=n=>{ calMonth=ds(new Date(y,m-1+n,1)).slice(0,7); admFree(); };
   $('#cp').onclick=()=>shift(-1); $('#cn').onclick=()=>shift(1); $('#ct').onclick=()=>{ calMonth=t.slice(0,7); admFree(); };
-  $$('.cal .c[data-d]').forEach(c=>c.onclick=()=>{ const d=c.dataset.d; if(S.excluded[d]) delete S.excluded[d]; else S.excluded[d]=true; save(); admFree(); });
+  $$('.cal .c[data-d]').forEach(c=>c.onclick=()=>{ const d=c.dataset.d; if(S.excluded[d]) delete S.excluded[d]; else S.excluded[d]=true; streakAfterFree(); save(); admFree(); });
   $('#wGo').onclick=()=>{ const st=$('#wStart').value, len=+$('#wLen').value, ev=+$('#wEvery').value, en=$('#wEnd').value;
     if(!st||!en||len<1||ev<len) return toast('Eingaben prüfen');
     let n=0; for(let d=st;d<=en;d=addDays(d,ev)) for(let k=0;k<len;k++){ const x=addDays(d,k); if(x<=en){ S.excluded[x]=true; n++; } }
-    save(); toast(n+' Tage als frei eingetragen'); calMonth=st.slice(0,7); admFree(); };
-  const range=on=>{ const a=$('#rFrom').value,b=$('#rTo').value; if(!a||!b||b<a) return toast('Zeitraum prüfen'); for(let d=a;d<=b;d=addDays(d,1)){ if(on) S.excluded[d]=true; else delete S.excluded[d]; } save(); admFree(); };
+    streakAfterFree(); save(); toast(n+' Tage als frei eingetragen'); calMonth=st.slice(0,7); admFree(); };
+  const range=on=>{ const a=$('#rFrom').value,b=$('#rTo').value; if(!a||!b||b<a) return toast('Zeitraum prüfen'); for(let d=a;d<=b;d=addDays(d,1)){ if(on) S.excluded[d]=true; else delete S.excluded[d]; } streakAfterFree(); save(); admFree(); };
   $('#rAdd').onclick=()=>range(true); $('#rDel').onclick=()=>range(false);
   $('#fClr').onclick=()=>{ Object.keys(S.excluded).forEach(d=>{ if(d>=t) delete S.excluded[d]; }); save(); admFree(); };
 }
@@ -3691,12 +3821,12 @@ function admSettings(){
     Object.assign(s,{minMin:n('#sMin',1,60),grChunks:n('#sGc',0,6),grItems:n('#sGi',3,10),newPerDay:n('#sNew',0,20),maxReview:n('#sRev',5,80),hwWords:n('#sHw',0,25),heftProb:n('#sHeft',0,100),idleSec:n('#sIdle',30,600)});
     save(); toast('Gespeichert');
   };
-  $('#stSave').onclick=()=>{ S.streak.manual=Date.now(); S.streak.cur=Math.max(0,+$('#stCur').value|0); S.streak.shields=Math.max(0,Math.min(2,+$('#stSh').value|0)); S.streak.best=Math.max(S.streak.best,S.streak.cur); save(); toast('Serie gesetzt'); };
+  $('#stSave').onclick=()=>{ S.streak.manual=Date.now(); S.streak.cur=Math.max(0,+$('#stCur').value|0); S.streak.shields=Math.max(0,Math.min(2,+$('#stSh').value|0)); S.streak.best=Math.max(S.streak.best,S.streak.cur); streakAnchorNow(); save(); toast('Serie gesetzt'); };
   $('#npSave').onclick=()=>{ const a=$('#np1').value.trim(); if(!/^\d{4,8}$/.test(a)) return toast('4–8 Ziffern'); if(a!==$('#np2').value.trim()) return toast('PINs verschieden'); s.pinHash=hashPin(a); save(); toast('PIN geändert'); };
   $('#rsGo').onclick=()=>{
     if($('#rsT').value!=='RESET') return toast('Bitte RESET eintippen');
     const keep={register:S.register,excluded:S.excluded,settings:S.settings,player:S.player,extraAlt:S.extraAlt,approved:S.approved,rewards:S.rewards.map(r=>Object.assign(r,{fired:0})),shop:{items:S.shop.items,orders:[]},exclude:S.exclude,grammar:Object.assign(defaultState().grammar,{topics:S.grammar.topics})};
-    adoptState(Object.assign(defaultState(),keep)); S.streak.manual=Date.now(); save(); toast('Zurückgesetzt'); admSettings();
+    adoptState(Object.assign(defaultState(),keep)); S.streak.manual=Date.now(); streakAnchorNow(); save(); toast('Zurückgesetzt'); admSettings();
   };
   settingsExtra(); settingsGame();
 }
@@ -4083,7 +4213,7 @@ function lootSummaryHTML(){
 function useItem(id){
   const it=ITEMS3[id]; if(!it||!it.use||invCount(id)<1) return;
   const fx=S.inv.fx;
-  if(it.use==='totem'){ if(S.streak.shields>=3) return toast('Du hast schon 3 Schutzschilde.'); S.streak.shields++; fx.totemUsed=(fx.totemUsed||0)+1; }
+  if(it.use==='totem'){ if(S.streak.shields>=3) return toast('Du hast schon 3 Schutzschilde.'); S.streak.shields++; fx.totemUsed=(fx.totemUsed||0)+1; (S.streak.totems ||= []).push({d:today()}); }
   else if(it.use==='xp') fx.xp=(fx.xp||0)+1;
   else if(it.use==='luck') fx.luck=(fx.luck||0)+1;
   else if(it.use==='compass') fx.compass=(fx.compass||0)+3;
@@ -4950,6 +5080,14 @@ const GR4_PPROG = [
  ['q34','Last summer we {s|visit|visited} Edinburgh.','Letzten Sommer haben wir Edinburgh besucht.'],
  ['q35','I {q|chat|was chatting} with Lucy when my battery {s|die|died}.','Ich chattete gerade mit Lucy, als mein Akku leer ging.']
 ];
+/* 0.4.3: Eltern-Aufgabe „Typ-2-Regel besprechen“ – fünf Sätze, Wortschatz geprüft (tests/vocabcheck.js) */
+const GR4_PT_TYP2 = [
+ ['If it rains tomorrow, we will stay at home.','Typ 1 – kann gut passieren (real): if + simple present, will + Grundform.'],
+ ['If I had a lot of money, I would buy a big house.','Typ 2 – nur gedacht, ich habe das Geld nicht: if + simple past, would + Grundform.'],
+ ['If you finish your homework early, we will go to the cinema.','Typ 1 – möglich und geplant: finish (present) + will go.'],
+ ['If I were a bird, I would fly to Scotland.','Typ 2 – unmöglich: if + were (bei be auch nach I), would + Grundform.'],
+ ['If Max missed the bus, he would be late for school.','Typ 2 – unwahrscheinlich, Max verpasst ihn sonst nie: missed (past) + would be. Als Typ 1 hieße es: If Max misses the bus, he will be late.']
+];
 
 /* =====================================================================
    GRAMMATIK-ENGINE V0.4
@@ -5647,7 +5785,7 @@ function tasksInit(){
   if(!Array.isArray(S.reading)) S.reading=[];
   if(!Array.isArray(S.summaries)) S.summaries=[];
   if(!S.stats) S.stats={};
-  const d={myTime:'',readGoal:3,readMin:20,readGold:5,sumGold:15,sumGoldEn:5,allDoneGold:3,tol:{typo:true,caseFree:true,optPart:true},comboOn:true};
+  const d={myTime:'',readGoal:3,readMin:20,readGold:5,sumGold:15,sumGoldEn:5,allDoneGold:3,tol:{typo:true,caseFree:true,optPart:true},comboOn:true,grMinSec:5};
   for(const k in d) if(S.settings[k]===undefined) S.settings[k]=d[k];
   // Aufräumen: Erledigt-Einträge älter als 60 Tage
   const lim=addDays(today(),-60); Object.keys(S.taskDone).forEach(k=>{ if(k<lim) delete S.taskDone[k]; });
@@ -6101,7 +6239,7 @@ function renderLibrary(){
 const PAR={sec:'ov',sub:{},per:'w'};
 const PAR_SECS=[
   ['ov','01','Übersicht'],['err','02','Fehler'],['read','03','Lesen'],['task','04','Aufgaben'],
-  ['shop','05','Shop'],['stoff','06','Lernstoff'],['set','07','Einstellungen']];
+  ['shop','05','Shop'],['stoff','06','Lernstoff'],['set','07','Einstellungen'],['par','08','Eltern-Aufgaben']];
 const PAR_SUBS={ov:[['now','Lagebild'],['hist','Verlauf 14 Tage']],stoff:[['gr','Grammatik'],['vok','Vokabeln']],
   set:[['allg','Allgemein'],['tol','Toleranz & Lesen'],['frei','Frei-Tage'],['sync','Sync & Geräte'],['bericht','Lernbericht'],['backup','Backup'],['look','Darstellung']]};
 const PAR_OLD={overview:['ov','now'],grammar:['stoff','gr'],vocab:['stoff','vok'],free:['set','frei'],shop:['shop'],settings:['set','allg'],sync:['set','sync'],report:['set','bericht'],backup:['set','backup']};
@@ -6118,7 +6256,7 @@ function parSub(sec){ const l=PAR_SUBS[sec]; return l?(PAR.sub[sec]&&l.some(x=>x
 function parBadges(){
   const sum=(S.summaries||[]).filter(s=>s.status==='offen').length;
   const shop=S.shop.orders.filter(o=>o.status==='offen').length+S.rewardLog.filter(r=>r.status==='geöffnet').length;
-  return {read:sum,shop};
+  return {read:sum,shop,par:ptOpen().length};
 }
 function renderPar(){
   UI.view='admin'; UI.tab=PAR.sec; SES=null;
@@ -6128,7 +6266,7 @@ function renderPar(){
   const nav=PAR_SECS.map(([k,n,t])=>`<button class="pn ${k===PAR.sec?'cur':''}" data-sec="${k}"><span class="no">${n}</span><span class="nm">${t}</span>${B[k]?`<span class="bd">${B[k]}</span>`:''}</button>`).join('');
   const subs=PAR_SUBS[PAR.sec]?`<div class="seg">${PAR_SUBS[PAR.sec].map(([k,t])=>`<button class="${k===sub?'act':''}" data-sub="${k}">${t}</button>`).join('')}</div>`:'';
   const title=PAR_SECS.find(s=>s[0]===PAR.sec);
-  const tabbar=phone?`<nav id="ptab">${[['ov','Übersicht','◎'],['err','Fehler','⚠'],['read','Lesen','📖'],['task','Aufgaben','☑'],['more','Mehr','☰']].map(([k,t,i])=>`<button data-sec="${k}" class="${k===PAR.sec||(k==='more'&&['shop','stoff','set'].includes(PAR.sec))?'cur':''}"><span class="i">${i}</span>${t}${B[k]?`<span class="bd">${B[k]}</span>`:''}</button>`).join('')}</nav>`:'';
+  const tabbar=phone?`<nav id="ptab">${[['ov','Übersicht','◎'],['err','Fehler','⚠'],['read','Lesen','📖'],['task','Aufgaben','☑'],['more','Mehr','☰']].map(([k,t,i])=>`<button data-sec="${k}" class="${k===PAR.sec||(k==='more'&&['shop','stoff','set','par'].includes(PAR.sec))?'cur':''}"><span class="i">${i}</span>${t}${B[k]?`<span class="bd">${B[k]}</span>`:''}</button>`).join('')}</nav>`:'';
   $('#app').innerHTML=`
   <div id="ptop"><div class="brand">${parLogo()}<div><div class="t">Elternzentrale</div><div class="s">WordCraft · ${esc(S.player)}</div></div></div>
     <span class="spacer"></span>${syncBadge()}<span id="psave">${esc(syncActive()?syncStatusText():'lokal gespeichert')}</span>
@@ -6145,7 +6283,7 @@ function renderPar(){
   $$('[data-sub]').forEach(b=>b.onclick=()=>{ PAR.sub[PAR.sec]=b.dataset.sub; renderPar(); });
   if($('#pLock')) $('#pLock').onclick=()=>{ adminUnlockedAt=0; document.body.classList.remove('par4'); document.body.classList.add('v4'); renderHome(); };
   if($('#pKid')) $('#pKid').onclick=()=>{ adminUnlockedAt=0; document.body.classList.remove('par4'); document.body.classList.add('v4'); renderHome(); };
-  const R={ov:{now:parOverview,hist:admOverview},err:parErrors,read:parReading,task:parTasks,shop:admShop,stoff:{gr:admGrammar,vok:admVocab},
+  const R={ov:{now:parOverview,hist:admOverview},err:parErrors,read:parReading,task:parTasks,par:parPTasks,shop:admShop,stoff:{gr:admGrammar,vok:admVocab},
     set:{allg:admSettings,tol:parTolerance,frei:admFree,sync:admSync,bericht:admReport,backup:admBackup,look:parLook}}[PAR.sec];
   (typeof R==='function'?R:R[sub])();
   homeHook();
@@ -6198,6 +6336,9 @@ function parOverview(){
   if(!S.settings.myTime) att.push(['blue',`${esc(S.player)} hat noch keine eigene Lernzeit gewählt (Lager → Lernzeit)`,null]);
   if(S.position.page&&(!S.position.setAt||diffDays(S.position.setAt,t)>14)) att.push(['blue','Buchseite seit über 2 Wochen nicht aktualisiert','stoff:vok']);
   const nyAtt=nyAttention(w.from); if(nyAtt) att.push(['orange',nyAtt,'stoff:vok']);
+  const gfAtt=grFastAttention(); if(gfAtt) att.push(['orange',gfAtt,'err']);
+  const fxAtt=fixLogAttention(); if(fxAtt) att.push(['blue',fxAtt,null]);
+  if(ptAuto()){ save(); syncSoon(800); }
   const hist=parDaysSVG(14);
   $('#adm').innerHTML=`
   <div class="kpis">
@@ -6217,6 +6358,7 @@ function parOverview(){
       <div class="legend4 mt2"><span><i class="s0"></i>richtig</span><span><i class="s1"></i>Kleinigkeit</span><span><i class="s2"></i>mittel</span><span><i class="s3"></i>substanziell</span></div>
     </div></section>
   </div>
+  ${ptOverviewHTML()}
   <section class="pp mt"><div class="ph">Aktive Minuten – 14 Tage <span class="grow"></span><span class="hint2">grün = geschafft · blau = frei · rot = verpasst</span></div><div class="pbody">${hist}</div></section>
   <section class="pp mt bpcard"><div class="ph">Heute bei ${esc(S.player)}</div><div class="pbody"><div class="tl">${chk.map(x=>`<div class="tli ${x.done?'done':''}"><span class="d"></span>${esc(x.title)} <span class="mut small">${esc(x.meta)}</span></div>`).join('')||'<span class="mut">–</span>'}</div>${art4('blueprint','bpwm')}</div></section>`;
   $$('[data-go]').forEach(b=>b.onclick=()=>{ const [s,u]=b.dataset.go.split(':'); PAR.sec=s; if(u) PAR.sub[s]=u; renderPar(); });
@@ -6246,7 +6388,7 @@ function parErrors(){
   // Problemwörter
   const by={}; v.list.forEach(e=>{ const o=by[e.id] ||= {id:e.id,n:0,bad:0,last:null,cls:{}}; o.n++; if(!['OK','V','G','T'].includes(e.cls)){ o.bad++; o.last=e; o.cls[e.cls]=(o.cls[e.cls]||0)+1; } });
   const prob=Object.values(by).filter(o=>o.bad>=2||(o.bad>=1&&o.n===o.bad&&o.n>=2)).sort((a,b)=>b.bad-a.bad).slice(0,25);
-  const conf=v.list.filter(e=>e.cls==='W').slice(-15).reverse();
+  const conf=v.list.filter(e=>e.cls==='W').slice(-15).reverse(), stub=stubSet();
   const g=grStats(from,to), gc={}; g.errs.forEach(e=>{ (gc[e.code] ||= []).push(e); });
   let fast=0; Object.entries(S.days).forEach(([d,r])=>{ if(d>=from&&d<=to) fast+=r.fast||0; });
   const per=`<div class="seg small"><button data-per="w" class="${PAR.per==='w'?'act':''}">Diese Woche</button><button data-per="m" class="${PAR.per==='m'?'act':''}">4 Wochen</button><button data-per="a" class="${PAR.per==='a'?'act':''}">Alles</button></div>`;
@@ -6256,8 +6398,9 @@ function parErrors(){
       ${cl.map(c=>`<div class="srow"><span class="clsTag c${c}">${c}</span><b>${esc(DG_CLS[c].name)}</b><span class="grow"></span><span>${v.c[c]||0}</span></div><div class="sx">${esc(DG_EXPL[c])}</div>`).join('')}</div></section>`; }).join('')}</div>
   <div class="pgrid2 mt">
     <section class="pp"><div class="ph">Problemwörter <span class="grow"></span><span class="hint2">mind. 2× nicht gewusst</span></div><div class="pbody">
+      ${Object.keys(stub).length?`<div class="small mb2"><span class="clsTag cST">hartnäckig</span> ≥ 3× in 7 Tagen nicht gewusst/verwechselt: ${Object.values(stub).map(o=>`<b>${esc(IDX[o.id].en)}</b> (${o.n}×)`).join(', ')} – kommen als Heft-Aufgabe mit Beispielsatz in die nächste PC-Mission und als Aufgabe für dich in 08.</div>`:''}
       ${prob.length?`<table class="pt"><tr><th>Deutsch</th><th>Soll</th><th>zuletzt</th><th>Art</th><th></th></tr>${prob.map(o=>{ const it=IDX[o.id]; if(!it) return ''; const l=o.last;
-        return `<tr><td>${esc(it.de)}</td><td><b>${esc(it.en)}</b></td><td>${l?esc(l.g||'(leer)'):''}</td><td>${Object.keys(o.cls).map(c=>`<span class="clsTag c${c}">${c}</span>`).join(' ')} <span class="mut">${o.bad}/${o.n}</span>${nyActive(o.id)?' <span class="clsTag cNY">noch nicht gehabt</span>':''}</td>
+        return `<tr><td>${esc(it.de)}</td><td><b>${esc(it.en)}</b></td><td>${l?esc(l.g||'(leer)'):''}</td><td>${Object.keys(o.cls).map(c=>`<span class="clsTag c${c}">${c}</span>`).join(' ')} <span class="mut">${o.bad}/${o.n}</span>${nyActive(o.id)?' <span class="clsTag cNY">noch nicht gehabt</span>':''}${stub[o.id]?' <span class="clsTag cST">hartnäckig</span>':''}</td>
         <td>${l&&l.g&&l.cls!=='N'?`<button class="pbtn small" data-alt="${esc(o.id)}" data-g="${esc(l.g)}" data-m="${l.m}" title="Diese Eingabe künftig als richtig zählen">zulassen</button>`:''}</td></tr>`; }).join('')}</table>`:'<div class="mut">Keine – gut so.</div>'}
     </div></section>
     <section class="pp"><div class="ph">Verwechslungen</div><div class="pbody">
@@ -6268,6 +6411,7 @@ function parErrors(){
     ${Object.keys(gc).length?`<table class="pt"><tr><th>Fehler</th><th>Schwere</th><th>Anzahl</th><th>Beispiel (Eingabe → richtig)</th></tr>${Object.entries(gc).sort((a,b)=>b[1].length-a[1].length).map(([c,l])=>{ const e=l[l.length-1], sv=grSev(c);
       return `<tr><td><b>${esc(GR_ERR[c]?.name||(c==='SP'?'Rechtschreibung':c))}</b><div class="small mut">${esc(GR_ERR[c]?.tip||'')}</div></td><td><span class="sev s${sv}">${['–','gering','mittel','substanziell'][sv]}</span></td><td>${l.length}</td><td class="small">${esc(e.given||'(leer)')} → <b>${esc(e.sol||'')}</b></td></tr>`; }).join('')}</table>`:'<div class="mut">Keine Grammatikfehler im Zeitraum.</div>'}
   </div></section>
+  ${grFastHTML()}
   <section class="pp mt"><div class="ph">Alle Vokabelfehler im Zeitraum <span class="grow"></span><span class="hint2">neueste zuerst</span></div><div class="pbody">
     ${errs.length?`<table class="pt"><tr><th>Tag</th><th>Deutsch</th><th>Eingabe</th><th>Soll</th><th>Art</th></tr>${errs.slice(-60).reverse().map(e=>{ const it=IDX[e.id]; if(!it) return ''; const soll=e.m==='cloze'?clozeParts(it)?.target:it.en;
       return `<tr><td>${fmtDate(e.t)}</td><td>${esc(it.de)}</td><td>${esc(e.g||'(leer)')}</td><td><b>${esc(soll)}</b></td><td><span class="clsTag c${e.cls}">${esc(DG_CLS[e.cls].name)}</span>${e.det?` <span class="small mut">${esc(e.det)}</span>`:''}</td></tr>`; }).join('')}</table>`:'<div class="mut">Keine.</div>'}
@@ -6363,6 +6507,8 @@ function parTolerance(){
     <label class="chk"><input type="checkbox" id="tlCase" ${tol.caseFree!==false?'checked':''}> Groß/klein egal (nur Hinweis)</label>
     <label class="chk"><input type="checkbox" id="tlOpt" ${tol.optPart!==false?'checked':''}> Optionale Teile weglassen erlaubt (z. B. „rely“ statt „rely (on)“)</label>
     <label class="chk"><input type="checkbox" id="tlCombo" ${s.comboOn!==false?'checked':''}> Kombo-Bonus für sorgfältige Antworten (≥ 2 s)</label>
+    <div class="row"><label class="pf" style="width:230px">Grammatik: Mindestzeit (s)<input class="inp" type="number" id="tlGrMin" min="0" max="30" value="${grMinSec()}"></label></div>
+    <p class="small mut">Grammatik-Antworten schneller als diese Zeit zählen nicht als Lernzeit und bringen kein Gold und keine XP. ${esc(S.player)} bekommt ab und zu einen freundlichen Hinweis. 0 = aus.</p>
     <table class="pt mt">${Object.keys(DG_CLS).map(c=>`<tr><td><span class="clsTag c${c}">${c}</span></td><td>${esc(DG_CLS[c].name)}</td><td class="small mut">${esc(DG_EXPL[c])}</td><td>${{ok:'✓',half:'½',x:'✗'}[DG_CLS[c].r]}</td></tr>`).join('')}</table>
     <p class="small mut">Bei Rechtschreib-, Präpositions- und schweren Fehlern muss ${esc(S.player)} das Wort einmal richtig abtippen.</p>
   </div></section>
@@ -6374,7 +6520,7 @@ function parTolerance(){
   </div></section></div>
   <div class="row mt"><button class="pbtn blue" id="tlSave">Speichern</button></div>`;
   $('#tlSave').onclick=()=>{
-    s.tol={typo:$('#tlTypo').checked,caseFree:$('#tlCase').checked,optPart:$('#tlOpt').checked}; s.comboOn=$('#tlCombo').checked;
+    s.tol={typo:$('#tlTypo').checked,caseFree:$('#tlCase').checked,optPart:$('#tlOpt').checked}; s.comboOn=$('#tlCombo').checked; s.grMinSec=Math.max(0,Math.min(30,+$('#tlGrMin').value|0));
     const n=(id,lo,hi)=>Math.max(lo,Math.min(hi,+$(id).value|0));
     s.readGoal=n('#rgN',1,7); s.readMin=+$('#rgM').value; s.readGold=n('#rgG',0,20); s.sumGold=n('#rgS',0,50); s.sumGoldEn=n('#rgE',0,50); s.allDoneGold=n('#rgA',0,20);
     const mt=$('#rgT').value.trim(); if(!mt) s.myTime=''; else if(/^\d{1,2}:\d{2}$/.test(mt)) s.myTime=mt.padStart(5,'0'); else return toast('Lernzeit als Uhrzeit, z. B. 16:30');
@@ -6695,9 +6841,215 @@ function nyAttention(fromDay){
   return `${L.length} Wörter als „hatten wir noch nicht“ zurückgestellt${old?`, davon ${old} von früheren Seiten`:''} – kurz prüfen`;
 }
 
+/* =====================================================================
+   WordCraft 0.4.3
+   T1/T5 Serie über den ganzen Verlauf (Kern: core.js wcStreakCalc/wcStreakMigrate)
+   T2    Eltern-Aufgaben (Elternzentrale 08) mit automatischen Vorschlägen
+   T3    Grammatik: Mindestzeit pro Aufgabe
+   T4    Hartnäckige Problemwörter (Heft mit Beispielsatz, Eltern-Aufgabe, Kennzeichnung)
+   ===================================================================== */
+
+/* ---------- T1/T5 Serie ---------- */
+function v43Adopt(){
+  const now=new Date().toISOString();
+  const o=wcStreakMigrate(S,today(),now);
+  if(o.repaired.length||o.unfree.length)
+    (S.fixLog ||= []).push({at:now, dev:(META&&META.deviceName)||'', repaired:o.repaired, unfree:o.unfree, from:o.before, to:o.after});
+  ptInit();
+}
+function streakDaily(){
+  wcStreakRecalc(S,today(),new Date().toISOString());
+  save(); restoredHint();
+}
+/* Eltern ändern Frei-Tage → ganze Serie neu (auch rückwirkend, ohne Frist) */
+function streakAfterFree(){
+  if(!(S.streak&&S.streak.anchor)) return;
+  const r=wcStreakRecalc(S,today(),new Date().toISOString()); if(!r) return;
+  if(r.restored) toast(`Serie wiederhergestellt: ${r.after} Tage (Rekord ${S.streak.best}). ${S.player} sieht einen Hinweis.`,'Frei-Tag','chest');
+  else if(r.after!==r.before) toast(`Serie neu berechnet: ${r.after} Tage.`,'Frei-Tag');
+  syncSoon(500);
+}
+/* Korrektur von Hand (07 Einstellungen) = neuer Startpunkt für das Nachrechnen */
+function streakAnchorNow(){
+  const s=S.streak;
+  s.anchor={d:today(), at:new Date().toISOString(), cur:s.cur||0, best:s.best||0, shields:s.shields||0, vol:s.vol||0, lastDone:s.lastDone||null, how:'Korrektur von Hand'};
+}
+/* Hinweis für Felix (nur auf seinen Geräten, einmal je Ereignis, höchstens 14 Tage danach) */
+function restoredHint(){
+  const r=S.streak&&S.streak.restored;
+  if(!r||!r.at||META.role==='eltern'||(META.restSeen||'')>=r.at) return;
+  META.restSeen=r.at; metaSave();
+  if(r.at.slice(0,10)<addDays(today(),-14)) return;
+  setTimeout(()=>toast(`Deine Serie läuft weiter: ${S.streak.cur} Tage. Ein verpasster Tag zählt nachträglich nicht mehr.`,'Serie wiederhergestellt','chest'),700);
+}
+function fixLogAttention(){
+  const l=(S.fixLog||[]).filter(x=>x.at&&x.at.slice(0,10)>=addDays(today(),-14)); if(!l.length) return '';
+  const d=[...new Set(l.flatMap(x=>x.repaired))].sort().map(fmtDate).join(', ');
+  return `Serie repariert: ${d} wieder als erledigt gewertet (Fehler beim Zusammenführen bis 0.4.2). Serie jetzt ${S.streak.cur}, Rekord ${S.streak.best}.`;
+}
+
+/* ---------- T3 Grammatik: Mindestzeit ---------- */
+function grMinSec(){ const v=S.settings.grMinSec; return v===undefined||v===null||v===''?5:Math.max(0,+v||0); }
+function grTimeCheck(r,t0,a0){
+  const lim=grMinSec()*1000, ms=Date.now()-t0, rec=dayRec();
+  rec.grT=(rec.grT||0)+1; r.ms=ms;
+  if(!lim||ms>=lim) return;
+  r.fast=true; rec.grFast=(rec.grFast||0)+1; SES.grFastN=(SES.grFastN||0)+1;
+  const da=Math.max(0,(SES.active||0)-a0);                 // diese Sekunden zählen nicht als Lernzeit
+  if(da){ SES.active-=da; rec.active=Math.max(0,(rec.active||0)-da); if(SES.chunk) SES.chunk.sec=Math.max(0,SES.chunk.sec-da); goldSec=Math.max(0,goldSec-da); }
+}
+function grFastHint(r){
+  if(!r||!r.fast) return '';
+  const n=SES.grFastN||0; if(n!==1&&n%4!==0) return '';
+  return `<div class="fastnote">⏳ ${n===1?'Lies den Satz in Ruhe!':'Langsamer bringt mehr!'} Antworten unter ${grMinSec()} Sekunden bringen kein Gold und keine XP und zählen nicht als Lernzeit.</div>`;
+}
+function grFastWeeks(n){
+  const t=today(), out=[];
+  for(let i=n-1;i>=0;i--){ const w=isoWeek(addDays(t,-7*i)); let gr=0,tm=0,f=0;
+    for(let d=w.from;d<=w.to&&d<=t;d=addDays(d,1)){ const r=S.days[d]; if(r){ gr+=r.gr||0; tm+=r.grT||0; f+=r.grFast||0; } }
+    out.push({k:w.key,from:w.from,gr,tm,f}); }
+  return out;
+}
+function grFastAttention(){
+  const w=grFastWeeks(1)[0]; if(w.tm<10||w.f/w.tm<.3) return '';
+  return `${Math.round(w.f/w.tm*100)} % der Grammatik-Antworten diese Woche unter ${grMinSec()} s (Wegklicken?)`;
+}
+function grFastHTML(){
+  const ws=grFastWeeks(6);
+  return `<section class="pp mt"><div class="ph">Grammatik: zu schnelle Antworten je Woche <span class="grow"></span><span class="hint2">unter ${grMinSec()} s · ohne Gold, XP und Lernzeit</span></div><div class="pbody">
+    <table class="pt"><tr><th>Woche</th><th>Aufgaben</th><th>gemessen</th><th>zu schnell</th><th>Anteil</th></tr>${ws.map(w=>`<tr><td>${w.k.slice(-3)} <span class="mut small">ab ${fmtDate(w.from)}</span></td><td>${w.gr}</td><td>${w.tm||'–'}</td><td>${w.tm?w.f:'–'}</td><td>${w.tm?`<b class="${w.f/w.tm>=.3?'warnc':''}">${Math.round(w.f/w.tm*100)} %</b>`:'<span class="mut">keine Messung</span>'}</td></tr>`).join('')}</table>
+    <p class="small mut">Gemessen wird ab Version 0.4.3. Grenze einstellbar in 07 Einstellungen → Toleranz & Lesen.</p></div></section>`;
+}
+
+/* ---------- T4 Hartnäckige Problemwörter ---------- */
+/* ≥ 3× nicht gewusst (N) oder verwechselt (W) in den letzten 7 Tagen */
+function stubWords(endDay){
+  const t=endDay||today(), from=addDays(t,-6), by={};
+  (S.log||[]).forEach(e=>{
+    if(!e.t||e.t<from||e.t>t||(e.cls!=='N'&&e.cls!=='W')||!IDX[e.id]||nyActive(e.id)) return;
+    const o=by[e.id] ||= {id:e.id,n:0,N:0,W:0,last:e.t,g:[]}; o.n++; o[e.cls]++; if(e.t>o.last) o.last=e.t; if(e.cls==='W'&&e.g&&!o.g.includes(e.g)) o.g.push(e.g);
+  });
+  return Object.values(by).filter(o=>o.n>=3).sort((a,b)=>b.n-a.n||(a.last<b.last?1:-1));
+}
+function stubSet(){ const m={}; stubWords().forEach(o=>m[o.id]=o); return m; }
+/* nächste PC-Mission: höchstens 5 Wörter, je Wort höchstens alle 7 Tage */
+function stubForMission(){
+  if(IS_MOBILE) return [];
+  const h=S.heftStub||{}, t=today();
+  return stubWords().filter(o=>!h[o.id]||diffDays(h[o.id],t)>=7).slice(0,5).map(o=>o.id);
+}
+function stubHeftDone(ids){ const h=(S.heftStub ||= {}); ids.forEach(id=>h[id]=today()); }
+function stubEx(id){ const it=IDX[id]; return it&&it.ex?String(it.ex):''; }
+function stubHwItem(id){
+  const it=IDX[id], ex=stubEx(id);
+  return `<span>${esc(it.de)}<div class="hwex">${ex?esc(ex).replace(/\[\[(.+?)\]\]/g,'_____'):'Schreib einen eigenen kurzen Satz mit dem Wort.'}</div></span>`;
+}
+function stubHwSol(id){ const ex=stubEx(id); return ex?`<div class="hwex">${esc(ex).replace(/\[\[(.+?)\]\]/g,'<b>$1</b>')}</div>`:''; }
+
+/* ---------- T2 Eltern-Aufgaben ---------- */
+const PT_START={
+  'pt-typ2':{title:'Typ-2-Regel mit Felix besprechen', min:10, src:'start',
+    guide:'1. Regel kurz erklären (2–3 min)\n• Typ 1 = möglich oder real: if + simple present, will + Grundform. „If it rains, we will stay at home.“\n• Typ 2 = unwahrscheinlich oder nicht real: if + simple past, would + Grundform. „If I had a dog, I would walk it every day.“ (Ich habe keinen Hund.)\n• Merkhilfe: Die Vergangenheitsform im if-Teil heißt hier nicht „früher“, sondern „nur gedacht“. Bei be steht oft were, auch bei I/he/she.\n\n2. Fünf Sätze (6–7 min)\nSatz vorlesen. Felix sagt laut „Typ 1“ oder „Typ 2“ und begründet: Woran erkennt er es (Verbform)? Ist es real oder nur gedacht? Erst danach die Lösung nennen.\n\n3. Abschluss (1 min)\nFelix bildet einen eigenen Typ-2-Satz über sich: „If I had …, I would …“.',
+    exKey:'GR4_PT_TYP2'}
+};
+function ptInit(){
+  S.ptasks ||= {};
+  for(const [id,t] of Object.entries(PT_START)) if(!S.ptasks[id]){
+    const ex=(typeof GR4_PT_TYP2!=='undefined'&&t.exKey==='GR4_PT_TYP2')?GR4_PT_TYP2.map(([s,a])=>({s,a})):[];
+    S.ptasks[id]={title:t.title,min:t.min,src:t.src,guide:t.guide,ex,at:today(),done:null,note:''};
+  }
+}
+function ptList(){ return Object.entries(S.ptasks||{}).map(([id,t])=>Object.assign({id},t)); }
+function ptOpen(){ return ptList().filter(t=>!t.done&&!t.drop).sort((a,b)=>(a.at<b.at?-1:a.at>b.at?1:0)); }
+function ptHasRecent(key,days){ const lim=addDays(today(),-days); return ptList().some(t=>t.key===key&&(t.at>=lim||(!t.done&&!t.drop))); }
+/* automatische Vorschläge (direkt als offene Aufgabe, mit Grund) */
+function ptAuto(){
+  S.ptasks ||= {}; const t=today(), wk=isoWeek(t).key; let n=0;
+  // a) hartnäckige Wörter → mündlich abfragen (eine Aufgabe für alle neuen Wörter, höchstens 8; je Wort höchstens alle 14 Tage)
+  const lim=addDays(t,-14), covered=new Set(); ptList().forEach(x=>{ if(x.words&&(x.at>=lim||(!x.done&&!x.drop))) x.words.forEach(w=>covered.add(w)); });
+  const ws=stubWords().filter(o=>!covered.has(o.id)).slice(0,8);
+  if(ws.length){
+    const line=o=>{ const it=IDX[o.id]; return `${it.en} – ${it.de} (${[o.N?o.N+'× nicht gewusst':'',o.W?o.W+'× verwechselt'+(o.g.length?' mit „'+o.g.slice(0,2).join('“, „')+'“':''):''].filter(Boolean).join(', ')})`; };
+    S.ptasks['pt-w-'+t+'-'+ws[0].id]={title:ws.length===1?`„${IDX[ws[0].id].en}“ mündlich abfragen`:`${ws.length} Wörter mündlich abfragen`, min:Math.min(15,3+2*ws.length), src:'auto', words:ws.map(o=>o.id), at:t, done:null, note:'',
+      why:`In den letzten 7 Tagen je mindestens 3× nicht gewusst oder verwechselt: ${ws.map(o=>IDX[o.id].en).join(', ')}.`,
+      guide:'Beim Essen oder unterwegs, ohne Heft:\n1. Deutsch vorsagen, Felix antwortet auf Englisch und buchstabiert.\n2. Zu jedem Wort einen eigenen kurzen Satz bilden lassen (Lösung = Satz aus dem Buch).\n3. Verwechselte Wörter nebeneinander nennen und den Unterschied erklären lassen.\n4. Morgen noch einmal kurz nachfragen.',
+      ex:ws.map(o=>{ const ex=stubEx(o.id); return {s:line(o), a:ex?ex.replace(/\[\[(.+?)\]\]/g,'$1'):''}; })};
+    n++;
+  }
+  // b) dieselbe Grammatik-Fehlerart zwei Wochen in Folge vorne → Regel besprechen
+  // „vorne“ = häufigste Fehlerart (bei Gleichstand: eine der häufigsten), je mindestens 3×, in beiden 7-Tage-Fenstern
+  const errs=(S.grammar.errLog||[]).filter(e=>e.code&&e.code!=='SP'), cnt=(from,to)=>{ const c={}; errs.forEach(e=>{ if(e.t>=from&&e.t<=to) c[e.code]=(c[e.code]||0)+1; }); return c; };
+  const c2=cnt(addDays(t,-6),t), c1=cnt(addDays(t,-13),addDays(t,-7)), mx=c=>Math.max(0,...Object.values(c));
+  const lead=Object.keys(c2).filter(k=>c2[k]>=3&&c2[k]===mx(c2)&&(c1[k]||0)>=3&&c1[k]===mx(c1)).sort((a,b)=>(c1[b]+c2[b])-(c1[a]+c2[a]))[0];
+  const w1=lead&&{k:lead,n:c1[lead]}, w2=lead&&{k:lead,n:c2[lead]};
+  if(lead&&!ptHasRecent('g:'+lead,14)){
+    const c=lead, info=GR_ERR[c]||{}, seen=new Set(), ex=[];
+    errs.filter(e=>e.code===c).slice().reverse().forEach(e=>{ if(ex.length<4&&e.sol&&!seen.has(e.sol)){ seen.add(e.sol); ex.push({s:e.sol,a:`Felix hatte: ${e.given||'(leer)'}`}); } });
+    S.ptasks['pt-g-'+c+'-'+wk]={title:`Regel besprechen: ${info.name||c}`, min:10, src:'auto', key:'g:'+c, at:t, done:null, note:'',
+      why:`${info.name||c} war zwei Wochen in Folge der häufigste Grammatikfehler (${w1.n}× und ${w2.n}×).`,
+      guide:`1. Regel kurz erklären: ${info.tip||''}\n2. Die Beispiele unten gemeinsam ansehen: Was war falsch, warum ist die Lösung richtig?\n3. Felix bildet zwei eigene Sätze nach der Regel.`, ex};
+    n++;
+  }
+  return n;
+}
+function ptOverviewHTML(){
+  const l=ptOpen();
+  return `<section class="pp mt"><div class="ph">Deine Aufgaben <span class="grow"></span><span class="n">${l.length}</span></div><div class="pbody">
+    ${l.length?l.slice(0,4).map(t=>`<div class="att ${t.src==='auto'?'orange':'blue'}"><span><b>${esc(t.title)}</b> <span class="mut small">≈ ${t.min} min${t.src==='auto'?' · automatisch':''}</span>${t.why?`<div class="small mut">${esc(t.why)}</div>`:''}</span><button class="pbtn small" data-go="par">öffnen</button></div>`).join('')+(l.length>4?`<div class="small mut">… und ${l.length-4} weitere</div>`:''):'<div class="mut">Nichts offen.</div>'}
+  </div></section>`;
+}
+function ptCard(t){
+  const src={start:'Start',auto:'automatisch',eigen:'eigene'}[t.src]||'';
+  const ex=(t.ex||[]).map(e=>typeof e==='string'?{s:e,a:''}:e);
+  return `<div class="ptc ${t.done?'done':t.src}" data-pt="${esc(t.id)}">
+    <div class="row"><b>${esc(t.title)}</b><span class="sp"></span><span class="mut small">≈ ${t.min||'?'} min · ${src}</span></div>
+    ${t.why?`<div class="small why">Grund: ${esc(t.why)}</div>`:''}
+    <details ${t.done?'':'open'}><summary>Leitfaden${ex.length?' und Beispiele':''}</summary>
+      ${t.guide?`<div class="guide">${esc(t.guide)}</div>`:''}
+      ${ex.length?`<ol class="ptex">${ex.map(e=>`<li>${esc(e.s)}${e.a?`<details class="sol"><summary>Lösung</summary>${esc(e.a)}</details>`:''}</li>`).join('')}</ol>`:''}
+    </details>
+    ${t.done?`<div class="small mt2"><span class="ok">✓ erledigt am ${fmtDate(t.done)}</span>${t.note?` · Notiz: ${esc(t.note)}`:''} <button class="pbtn small ghost" data-ptre="${esc(t.id)}">wieder öffnen</button></div>`
+      :`<div class="row mt2 ptdo"><input class="inp" data-ptn="${esc(t.id)}" maxlength="200" placeholder="Kurze Notiz" value="${esc(t.note||'')}" style="flex:1;min-width:180px">
+        <input class="inp" type="date" data-ptd="${esc(t.id)}" value="${today()}" style="width:150px">
+        <button class="pbtn blue" data-ptok="${esc(t.id)}">✓ Erledigt</button>${t.src!=='start'?`<button class="pbtn ghost" data-ptdrop="${esc(t.id)}" title="Ausblenden">Verwerfen</button>`:''}</div>`}
+  </div>`;
+}
+function parPTasks(){
+  const nNew=ptAuto(); if(nNew){ save(); syncSoon(800); }
+  const open=ptOpen(), done=ptList().filter(t=>t.done&&!t.drop).sort((a,b)=>a.done<b.done?1:-1).slice(0,20);
+  $('#adm').innerHTML=`<div class="pgrid2">
+  <section class="pp"><div class="ph">Offen <span class="grow"></span><span class="n">${open.length}</span></div><div class="pbody">
+    ${open.map(ptCard).join('')||'<div class="mut">Nichts offen.</div>'}
+    <p class="small mut">Aufgaben für dich, zusätzlich zur App. Automatische Aufgaben entstehen aus ${esc(S.player)}s Daten: Wörter ≥ 3× in 7 Tagen nicht gewusst oder verwechselt (zusammengefasst); dieselbe Grammatik-Fehlerart zwei Wochen in Folge vorne. Getrennt von den Papa-Aufgaben in 04.</p>
+  </div></section>
+  <section class="pp"><div class="ph">Eigene Aufgabe anlegen</div><div class="pbody">
+    <label class="pf">Titel<input class="inp" id="ptT" maxlength="80" placeholder="z. B. Vokabeln S. 206 beim Abendessen abfragen"></label>
+    <label class="pf" style="width:140px">Dauer (min)<input class="inp" type="number" id="ptM" min="1" max="120" value="10"></label>
+    <label class="pf">Leitfaden<textarea class="inp" id="ptG" rows="4" maxlength="1500"></textarea></label>
+    <label class="pf">Beispiele <span class="mut small">(eins pro Zeile)</span><textarea class="inp" id="ptE" rows="3" maxlength="1500"></textarea></label>
+    <div class="row mt"><button class="pbtn blue" id="ptAdd">Anlegen</button></div>
+  </div></section></div>
+  ${done.length?`<section class="pp mt"><div class="ph">Erledigt</div><div class="pbody">${done.map(ptCard).join('')}</div></section>`:''}`;
+  const note=id=>{ const i=document.querySelector(`[data-ptn="${id}"]`); return i?i.value.trim().slice(0,200):''; };
+  $$('[data-ptn]').forEach(i=>i.onchange=()=>{ const t=S.ptasks[i.dataset.ptn]; if(t){ t.note=i.value.trim().slice(0,200); save(); syncSoon(1500); } });
+  $$('[data-ptok]').forEach(b=>b.onclick=()=>{ const id=b.dataset.ptok, t=S.ptasks[id], d=document.querySelector(`[data-ptd="${id}"]`); if(!t) return;
+    t.done=(d&&/^\d{4}-\d{2}-\d{2}$/.test(d.value))?d.value:today(); t.note=note(id); save(); syncSoon(500); toast('Abgehakt'); parPTasks(); });
+  $$('[data-ptre]').forEach(b=>b.onclick=()=>{ const t=S.ptasks[b.dataset.ptre]; if(t){ t.done=null; save(); syncSoon(500); parPTasks(); } });
+  $$('[data-ptdrop]').forEach(b=>b.onclick=()=>{ const t=S.ptasks[b.dataset.ptdrop]; if(t&&confirm(`„${t.title}“ ausblenden?`)){ t.drop=today(); save(); syncSoon(500); parPTasks(); } });
+  $('#ptAdd').onclick=()=>{
+    const title=$('#ptT').value.trim(); if(!title) return toast('Titel fehlt');
+    const id='pt-e-'+Date.now().toString(36)+'-'+((META&&META.deviceId)||'x').slice(0,4);
+    S.ptasks[id]={title, min:Math.max(1,Math.min(120,+$('#ptM').value|0)), src:'eigen', at:today(), done:null, note:'',
+      guide:$('#ptG').value.trim(), ex:$('#ptE').value.split('\n').map(x=>x.trim()).filter(Boolean).map(s=>({s,a:''}))};
+    save(); syncSoon(500); toast('Aufgabe angelegt'); parPTasks();
+  };
+  $$('[data-go]').forEach(b=>b.onclick=()=>{ PAR.sec=b.dataset.go; renderPar(); });
+}
+
 function v4Adopt(){
   tasksInit(); S.grammar.topicOverride=S.grammar.topicOverride||{};
   try{ nyInit(); }catch(e){ console.warn('nyInit',e); }
+  try{ v43Adopt(); }catch(e){ console.warn('v43Adopt',e); }
   try{ gr4Init(); }catch(e){ console.warn('gr4Init',e); }
   if(REG().items&&REG().items.length&&Object.keys(IDX).length){ try{ dgMigrate(); }catch(e){ console.warn('dgMigrate',e); } }
 }
