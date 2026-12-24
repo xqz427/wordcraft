@@ -1375,8 +1375,8 @@ function beep(kind){
    V0.2: Schema 2 (Fächer), Sync über Apps Script, Handy-Version, Eltern-Modus.
    ===================================================================== */
 const LOGO_ICON='data:image/png;base64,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';
-const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.3';
-const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-20 20:00';
+const KEY='wordcraft_v1', VERSION=2, APPVER='0.4.4';
+const APP_URL_DEFAULT='https://xqz427.github.io/wordcraft/', BUILD_TIME='2026-12-24 17:57';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function ds(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -1690,6 +1690,8 @@ function wcMerge(base, a, b, opt={}){
     if(bd[d]&&bd[d].done) continue;
     const ra=ad[d], rb=bdd[d];
     if(!(ra&&ra.done&&rb&&rb.done)) continue;
+    // 0.4.4: nachgetragene Tage (late) haben keine Belohnung → nichts abzuziehen; ein echter Abschluss geht vor
+    if(ra.late||rb.late){ const real=!ra.late?ra:!rb.late?rb:null; if(real){ delete m.days[d].late; ['doneAt','doneGold','doneXp','doneDev','chestGold'].forEach(k=>{ if(real[k]!==undefined) m.days[d][k]=real[k]; }); } continue; }
     const loser=(ra.doneAt||'')<=(rb.doneAt||'')?rb:ra, winner=loser===ra?rb:ra;
     const g=(loser.doneGold||0)+(loser.chestGold||0), x=loser.doneXp||0;
     if(g){ m.gold-=g; m.days[d].gold=(m.days[d].gold||0)-g; (m.goldLog=m.goldLog||[]).push({d:todayStr,n:-g,why:'Sync: Tag '+d+' doppelt abgeschlossen',_id:'sync-'+d+'-dup'}); }
@@ -2709,7 +2711,7 @@ function startSession(mode){
     const intro=introduced(), pas=passivePool();
     const warm=shuffle([...shuffle(intro).slice(0,3),...shuffle(pas).slice(0,2)]).slice(0,4);
     if(warm.length>=4) st.push({k:'mc',ids:warm,label:'Aufwärmen'});
-    const due=getDue().slice(0,S.settings.maxReview);
+    const paused=newPaused(), due=getDue().slice(0,S.settings.maxReview+(paused?S.settings.newPerDay:0));
     if(due.length){
       st.push({k:'title',ic:'pick',t:'BLOCK A: WIEDERHOLUNG',sub:`${due.length} fällige Wörter. Tippe das englische Wort. Rückmeldung nach jedem Häppchen.`});
       chunk(due.map(taskFor),5).forEach(c=>st.push({k:'typed',tasks:c,label:'Wiederholung'}));
@@ -2719,7 +2721,7 @@ function startSession(mode){
       st.push({k:'title',ic:'sword',t:'BLOCK G: GRAMMATIK',sub:'if-Sätze! Besiege die Fehler-Mobs. Nach jeder Aufgabe siehst du sofort, ob es stimmt.'});
       plan.forEach(sk=>st.push({k:'gr',sk}));
     }
-    const nw=getNew().slice(0,S.settings.newPerDay);
+    const nw=paused?[]:getNew().slice(0,S.settings.newPerDay);
     if(nw.length){
       st.push({k:'title',ic:'chest',t:'BLOCK B: NEUE WÖRTER',sub:`${nw.length} Wörter aus dem Unterricht: erst zuordnen, dann tippen.`});
       chunk(nw,6).forEach(c=>{ if(c.length>=2) st.push({k:'match',ids:c}); });
@@ -2740,10 +2742,7 @@ function startSession(mode){
   } else if(mode==='mini'){
     if(!buildMini(st)){ SES=null; syncMissionLock(false); renderPosition(); return; }
   } else {
-    const intro=introduced();
-    st.push({k:'title',ic:'star',t:'EXTRA-RUNDE',sub:'Eine Grammatik-Runde und ein paar Wörter.'});
-    const plan=planGrammar(1); if(plan.length) st.push({k:'gr',sk:plan[0]});
-    if(intro.length) st.push({k:'typed',tasks:shuffle(intro).slice(0,5).map(id=>Object.assign(taskFor(id),{practice:true})),label:'Extra-Runde'});
+    buildExtra(st);
   }
   st.push({k:'summary'});
   runStep();
@@ -3291,7 +3290,7 @@ function chess(){
 /* ---------- Abschluss ---------- */
 function stepSummary(){
   endChunk();
-  const rec=dayRec(), minS=S.settings.minMin*60;
+  const rec=dayRec(), minS=dayMin()*60;
   if(!SES.logged){
     SES.logged=true; summaryLoot();
     if(SES.mode==='main') rec.sessionDone=true;
@@ -4485,6 +4484,7 @@ function vibrate(kind){
 
 /* ---------- Heft-Regel und Mini-Quest ---------- */
 function heftWeek(){
+  if(isMama()) return {done:0,need:0,rest:0,todayHas:false,ok:true};   // 0.4.4: keine Heft-Regel in Mama-Wochen
   const t=today(), w=isoWeek(t); let done=0, rest=0, open=0, todayHas=false;
   for(let d=w.from;d<=w.to;d=addDays(d,1)){
     const ex=!!S.excluded[d]; if(!ex) open++;
@@ -4498,15 +4498,16 @@ function heftWeek(){
 function miniMayComplete(){ return heftWeek().ok; }
 function buildMini(st){
   const intro=introduced(), pas=passivePool();
-  st.push({k:'title',ic:'pick',t:'MINI-QUEST',sub:'5–8 Minuten: Wiederholung, eine Grammatik-Runde, neue Wörter. Das Heft bleibt am PC.'});
+  const paused=newPaused();
+  st.push({k:'title',ic:'pick',t:'MINI-QUEST',sub:paused?'5–8 Minuten: Wiederholung und eine Grammatik-Runde. Neue Wörter machen gerade Pause.':'5–8 Minuten: Wiederholung, eine Grammatik-Runde, neue Wörter. Das Heft bleibt am PC.'});
   const warm=shuffle([...shuffle(intro).slice(0,3),...shuffle(pas).slice(0,2)]).slice(0,4);
   if(warm.length>=4) st.push({k:'mc',ids:warm,label:'Aufwärmen'});
-  const due=getDue().slice(0,S.settings.miniReview||10);
+  const due=getDue().slice(0,(S.settings.miniReview||10)+(paused?S.settings.miniNew||5:0));
   if(due.length) chunk(due.map(taskFor),5).forEach(c=>st.push({k:'typed',tasks:c,label:'Wiederholung'}));
   const plan=planGrammar(1); if(plan.length) st.push({k:'gr',sk:plan[0]});
   const newToday=Object.values(S.cards).filter(c=>c.intro===today()).length;
   const room=Math.max(0,Math.min(S.settings.miniNew||5,S.settings.newPerDay-newToday));
-  const nw=getNew().slice(0,room);
+  const nw=paused?[]:getNew().slice(0,room);
   if(nw.length>=2){ st.push({k:'match',ids:nw}); chunk(nw.map(id=>({id,mode:'type'})),5).forEach(c=>st.push({k:'typed',tasks:c,label:'Neue Wörter'})); }
   if(!st.some(s=>['typed','gr','match'].includes(s.k))) return false;
   if(S.settings.miniBonus) st.push({k:'bonus'});
@@ -4521,6 +4522,7 @@ function homeNotices(){
   if(SYNC.lock&&SYNC.lock.dev!==META.deviceId){ const s=new Date(SYNC.lock.since); h+=`<div class="warnbox mt2">⛏ Gerade läuft eine Mission auf <b>${esc(SYNC.lock.name||'einem anderen Gerät')}</b> (seit ${String(s.getHours()).padStart(2,'0')}:${String(s.getMinutes()).padStart(2,'0')}). Starten geht trotzdem – beides wird zusammengeführt.</div>`; }
   if(!REG().items.length) h+=`<div class="warnbox mt2">Das Vokabelregister fehlt noch. Es kommt mit der nächsten Synchronisation${syncActive()?'':' – dafür im Admin den Sync einrichten'}.</div>`;
   if(UPDATE_READY) h+=`<div class="warnbox mt2">✨ Neue WordCraft-Version geladen. <button class="btn tiny" id="bUpd">JETZT NEU STARTEN</button></div>`;
+  if(META.role==='kind') h+=homeWeekHTML();
   if(META.role==='kind'&&(IS_MOBILE||S.settings.heftPerWeek)){
     const hw=heftWeek();
     if(hw.need) h+=`<div class="small mt2" style="color:#fff;text-shadow:1px 1px 0 #000">✍ Heft diese Woche: <b>${hw.done}/${hw.need}</b> Tage am PC${!hw.ok&&IS_MOBILE?' – <b>heute zählt nur die PC-Mission mit Heft!</b>':''}</div>`;
@@ -4704,6 +4706,7 @@ function settingsExtra(){
     <p class="mut small">Der Spielstand ist bereits nach Fächern getrennt gespeichert. Französisch kommt als eigenes Modul (Vokabeln mit Artikel, Akzente, Konjugation); Gold, XP, Serie und Shop bleiben gemeinsam.</p></div>`);
   $('#xSave').onclick=()=>{ const n=(id,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+$(id).value||0)));
     Object.assign(s,{heftPerWeek:n('#xHeft',0,7),miniReview:n('#xRev',0,30),miniNew:n('#xNew',0,10),miniBonus:$('#xBon').checked,vibrate:$('#xVib').checked}); save(); toast('Gespeichert'); };
+  $('#adm').insertAdjacentHTML('beforeend',mamaSettingsHTML()); mamaSettingsBind(admSettings);
 }
 
 /* ---------- Lernbericht (für dich und für Claude) ---------- */
@@ -4712,6 +4715,7 @@ function buildReport(from,to){
   const L=[], li=levelInfo(), st=S.streak, nm=c=>(GR_ERR[c]?.name)||(c==='SP'?'Rechtschreibung':c);
   L.push(`# WordCraft – Lernbericht ${S.player}, ${isoWeek(from).key.replace('-W',' · KW ')} (${fmtDate(from)}–${fmtDate(to)})`);
   L.push(`Erstellt ${new Date().toLocaleString('de-DE')} · Gerät: ${META.deviceName} · WordCraft ${APPVER}`,'');
+  if(isMama(from)) L.push(`Mama-Woche: Tagesziel ${S.settings.mamaMin} min am Handy, ohne Heft.`,'');
   L.push('## Tage','','| Tag | Status | aktiv min | Geräte | Vokabeln getippt (✓ %) | Grammatik ✓/gesamt | Heft-Wörter |','|---|---|---|---|---|---|---|');
   let act=0, done=0;
   days.forEach(d=>{
@@ -5796,14 +5800,13 @@ function wdNum(ds){ const [y,m,d]=ds.split('-').map(Number); return new Date(y,m
 /* ---------- WordCraft-Aufgaben des Tages (automatisch) ---------- */
 function wcAutoTasks(){
   const rec=S.days[today()]||{}, out=[], free=!!S.excluded[today()];
-  const plan=(S.settings.grChunks||3)*(S.settings.grItems||5);
+  const plan=goalGr();
   const introToday=Object.values(S.cards).filter(c=>c.intro===today()).length;
-  const due=(()=>{ try{ return getDue().length; }catch(e){ return 0; } })();
   if(!free||rec.active){
-    out.push({id:'wc:review',src:'wc',title:'Vokabeln wiederholen',meta:rec.done?'erledigt':due?`${due} Wörter fällig`:(rec.typed?'erledigt':'nichts fällig'),icon:'gem',done:!!rec.done||(!due&&(rec.typed||0)>0)});
-    if(availSkills().length) out.push({id:'wc:grammar',src:'wc',title:'Grammatik: '+gramToday(),meta:`${Math.min(rec.gr||0,plan)} / ${plan} Aufgaben`,icon:'scroll',done:!!rec.done||(rec.gr||0)>=plan});
-    const nNew=S.settings.newPerDay||10, avail=(()=>{ try{ return getNew().length; }catch(e){ return 0; } })();
-    if(avail||introToday) out.push({id:'wc:new',src:'wc',title:'Neue Wörter',meta:`${Math.min(introToday,nNew)} / ${Math.min(nNew,introToday+avail)} · S. ${S.position.page||'?'}`,icon:'book',done:!!rec.done||introToday>=Math.min(nNew,introToday+avail)});
+    out.push(reviewTask(rec));   // 0.4.4: Tagesziel statt „nichts mehr fällig“
+    if(availSkills().length&&plan) out.push({id:'wc:grammar',src:'wc',title:'Grammatik: '+gramToday(),meta:`${Math.min(rec.gr||0,plan)} / ${plan} Aufgaben`,icon:'scroll',done:!!rec.done||(rec.gr||0)>=plan});
+    const nNew=goalNew(), avail=(()=>{ try{ return newPaused()?0:getNew().length; }catch(e){ return 0; } })();
+    if(nNew&&(avail||introToday)) out.push({id:'wc:new',src:'wc',title:'Neue Wörter',meta:`${Math.min(introToday,nNew)} / ${Math.min(nNew,introToday+avail)} · S. ${S.position.page||'?'}`,icon:'book',done:!!rec.done||introToday>=Math.min(nNew,introToday+avail)});
   }
   const wk=readWeek();
   if(wk.n<S.settings.readGoal||(rec.readMin||0)>0) out.push({id:'wc:read',src:'wc',title:'Lesen im Buch',meta:`${S.settings.readMin} min · Woche ${wk.n}/${S.settings.readGoal}`,icon:'hourglass',done:(rec.readMin||0)>=S.settings.readMin});
@@ -6104,12 +6107,12 @@ function advPanelHTML(){
     <div class="row" style="gap:6px"><button class="btn tiny" id="bInv">🎒 INVENTAR</button><button class="btn tiny" id="bBest">📖 MONSTER</button></div>${boss}</section>`;
 }
 function missionStatus4(){
-  const rec=dayRec(), st=S.streak, minS=S.settings.minMin*60, t=today();
+  const rec=dayRec(), st=S.streak, minS=dayMin()*60, t=today();
   if(rec.done) return `✓ Heute geschafft · Tag ${st.cur} in Folge`;
   if(S.excluded[t]) return 'Freier Tag – Serie geschützt. Üben zählt trotzdem.';
   const left=Math.max(0,Math.ceil((minS-rec.active)/60));
   if(rec.sessionDone) return `Fast! Noch ${left} min aktiv bis zum Tagesziel`;
-  return `noch ${left} min bis zum Tagesziel · ${S.settings.grChunks} Grammatik-Häppchen`;
+  return `noch ${left} min bis zum Tagesziel${isMama()?'':` · ${S.settings.grChunks} Grammatik-Häppchen`}`;
 }
 function startMission4(){
   const rec=dayRec();
@@ -6146,7 +6149,7 @@ function renderHome(){
   SES=null; UI.view='home';
   if(META.role==='eltern') return renderParent();
   document.body.classList.remove('par4');
-  processStreak(); setScene(); v4Place('hub');
+  processStreak(); if(closeToday()) return; lateHint(); setScene(); v4Place('hub');
   const rec=dayRec(), needBackup=!syncActive()&&(!S.lastBackup||diffDays(S.lastBackup.slice(0,10),today())>=7);
   const chests=newRewards().length;
   const notices=`${STORAGE_OK?'':'<div class="warnbox">⚠ Der Browser erlaubt hier keine Speicherung. Fortschritt geht beim Schließen verloren.</div>'}${homeNotices()}
@@ -6338,11 +6341,12 @@ function parOverview(){
   const nyAtt=nyAttention(w.from); if(nyAtt) att.push(['orange',nyAtt,'stoff:vok']);
   const gfAtt=grFastAttention(); if(gfAtt) att.push(['orange',gfAtt,'err']);
   const fxAtt=fixLogAttention(); if(fxAtt) att.push(['blue',fxAtt,null]);
+  const ltAtt=lateAttention(); if(ltAtt) att.push(['blue',ltAtt,null]);
   if(ptAuto()){ save(); syncSoon(800); }
   const hist=parDaysSVG(14);
-  $('#adm').innerHTML=`
+  $('#adm').innerHTML=`${mamaAskHTML()}
   <div class="kpis">
-    ${kpi('Heute',rec.done?'<span class="ok">✓ geschafft</span>':S.excluded[t]?'frei':`${Math.round((rec.active||0)/60)} / ${S.settings.minMin} min`,`Checkliste ${chk.filter(x=>x.done).length}/${chk.length}`)}
+    ${kpi('Heute',rec.done?'<span class="ok">✓ geschafft</span>':S.excluded[t]?'frei':`${Math.round((rec.active||0)/60)} / ${dayMin(t)} min`,`Checkliste ${chk.filter(x=>x.done).length}/${chk.length}`)}
     ${kpi('Serie',`${st.cur} Tage`,`Rekord ${st.best} · ${st.shields} Schild(e)`)}
     ${kpi('Woche',`${daysDone} Tage`,`${Math.round(active/60)} min aktiv`)}
     ${kpi('Vokabeln',pct(v.known,v.n),`${v.n} Antworten · Vorwoche ${pct(vp.known,vp.n)}`,'blue')}
@@ -6362,14 +6366,15 @@ function parOverview(){
   <section class="pp mt"><div class="ph">Aktive Minuten – 14 Tage <span class="grow"></span><span class="hint2">grün = geschafft · blau = frei · rot = verpasst</span></div><div class="pbody">${hist}</div></section>
   <section class="pp mt bpcard"><div class="ph">Heute bei ${esc(S.player)}</div><div class="pbody"><div class="tl">${chk.map(x=>`<div class="tli ${x.done?'done':''}"><span class="d"></span>${esc(x.title)} <span class="mut small">${esc(x.meta)}</span></div>`).join('')||'<span class="mut">–</span>'}</div>${art4('blueprint','bpwm')}</div></section>`;
   $$('[data-go]').forEach(b=>b.onclick=()=>{ const [s,u]=b.dataset.go.split(':'); PAR.sec=s; if(u) PAR.sub[s]=u; renderPar(); });
+  mamaAskBind(renderPar);
 }
 function kpi(t,v,s,c=''){ return `<div class="kpi ${c}"><div class="kt">${t}</div><div class="kv">${v}</div><div class="ks">${s}</div></div>`; }
 function sevBar(sev,n){ if(!n) return '<div class="mut small">keine Daten</div>'; return `<div class="sevbar">${sev.map((x,i)=>x?`<i class="s${i}" style="flex:${x}" title="${x}">${Math.round(x/n*100)}%</i>`:'').join('')}</div>`; }
 function parDaysSVG(N){
   const t=today(), W=Math.max(320,N*34), H=110, bw=W/N, max=Math.max(S.settings.minMin*60*1.5,...Array.from({length:N},(_,i)=>(S.days[addDays(t,-i)]||{}).active||0));
   let s=`<svg viewBox="0 0 ${W} ${H+22}" class="dsvg" preserveAspectRatio="none">`;
-  const goal=H-(S.settings.minMin*60)/max*H; s+=`<line x1="0" x2="${W}" y1="${goal}" y2="${goal}" class="goal"/>`;
-  for(let i=N-1;i>=0;i--){ const d=addDays(t,-i), r=S.days[d]||{}, a=r.active||0, h=Math.max(2,a/max*H), x=(N-1-i)*bw+4;
+  for(let i=N-1;i>=0;i--){ const d=addDays(t,-i), r=S.days[d]||{}, a=r.active||0, h=Math.max(2,a/max*H), x=(N-1-i)*bw+4, goal=H-(dayMin(d)*60)/max*H;
+    s+=`<line x1="${x-4}" x2="${x-4+bw}" y1="${goal}" y2="${goal}" class="goal"/>`;
     const cl=r.done?'ok':S.excluded[d]?'free':(d<t&&d>=S.created)?'miss':'open';
     s+=`<rect x="${x}" y="${H-h}" width="${bw-8}" height="${h}" rx="3" class="${cl}"><title>${fmtDate(d)}: ${Math.round(a/60)} min</title></rect><text x="${x+(bw-8)/2}" y="${H+15}" text-anchor="middle">${wd(d).slice(0,2)}</text>`; }
   return s+'</svg>';
@@ -7046,10 +7051,155 @@ function parPTasks(){
   $$('[data-go]').forEach(b=>b.onclick=()=>{ PAR.sec=b.dataset.go; renderPar(); });
 }
 
+/* =====================================================================
+   WordCraft 0.4.4
+   W1  Mama-Wochen: eigenes Tagesziel, keine Heft-Regel, das Handy schließt den Tag ab (auch rückwirkend)
+   W2  Tagesziel für „Vokabeln wiederholen“ (statt „nichts mehr fällig“), Rückstand getrennt
+   W3  Pause für neue Wörter bei großem Rückstand (der Platz geht an Wiederholungen)
+   W4  Extra-Runde nimmt fällige Wörter
+   Der Wochenrhythmus steht nur im Spielstand (S.settings.mama), nie im Quelltext der öffentlichen App.
+   settings.mama = { ref:'JJJJ-MM-TT' (Montag der ersten Mama-Woche, danach alle 14 Tage),
+                     off:true (nicht nutzen), flip:{ 'Montag':true } (einzelne Woche getauscht) }
+   ===================================================================== */
+const V44_DEF={mamaMin:10, mamaRev:20, mamaGr:10, backlogMax:50};
+function v44Init(){
+  if(!S.settings.mama||typeof S.settings.mama!=='object') S.settings.mama={};
+  for(const k in V44_DEF) if(S.settings[k]===undefined) S.settings[k]=V44_DEF[k];
+  if(mamaOn()) lateApply();
+}
+
+/* ---------- W1 Wochen ---------- */
+function mamaCfg(){ return (S.settings&&S.settings.mama)||{}; }
+function mamaOn(){ const m=mamaCfg(); return !m.off&&/^\d{4}-\d{2}-\d{2}$/.test(m.ref||''); }
+function isMama(d=today()){
+  if(!mamaOn()) return false;
+  const m=mamaCfg(), mon=isoWeek(d).from; if(mon<m.ref) return false;
+  const even=Math.round(diffDays(m.ref,mon)/7)%2===0;
+  return !!(m.flip&&m.flip[mon])!==even;
+}
+function dayMin(d=today()){ return isMama(d)?S.settings.mamaMin:S.settings.minMin; }
+function goalRev(){ return isMama()?S.settings.mamaRev:S.settings.maxReview; }
+function goalGr(){ return isMama()?S.settings.mamaGr:(S.settings.grChunks||3)*(S.settings.grItems||5); }
+function goalNew(){ return isMama()?S.settings.miniNew:(S.settings.newPerDay||10); }
+
+/* Vergangene Tage in Mama-Wochen: Handy-Mission beendet und Zeit erreicht, der Tag blieb aber wegen der
+   Heft-Regel offen → nachträglich geschafft. Kein Gold im Nachhinein (Entscheidung 20.12.), nur Serie/Schild. */
+function lateApply(){
+  const t=today(), l=[], before=(S.streak&&S.streak.cur)||0;
+  for(const d of Object.keys(S.days).sort()){
+    const r=S.days[d]; if(d>=t||!r||r.done||!isMama(d)) continue;
+    if(!((r.mini||0)>0||r.sessionDone)||(r.active||0)<S.settings.mamaMin*60) continue;
+    r.done=true; r.sessionDone=true; r.late=true; r.doneAt=d+'T23:59:59.000Z'; l.push(d);
+  }
+  if(!l.length) return l;
+  wcStreakRecalc(S,t,new Date().toISOString());
+  (S.lateLog ||= []).push({at:new Date().toISOString(),dev:(META&&META.deviceName)||'',d:l,from:before,to:S.streak.cur});
+  return l;
+}
+/* Heute: Ziel schon erreicht, aber der Tag blieb offen (z. B. Update oder Mama-Woche kam erst danach) →
+   normal abschließen, mit Belohnung und Truhe. Nur auf Felix' Geräten. */
+function closeToday(){
+  if(META.role==='eltern'||!isMama()) return false;
+  const r=S.days[today()]; if(!r||r.done||!(r.mini>0)||(r.active||0)<dayMin()*60) return false;
+  r.sessionDone=true; SES=newSES('mini'); SES.logged=true;
+  if(!completeDay()){ SES=null; return false; }
+  SES.dayChest=true; save(); syncSoon(800);
+  toast(`Dein Tagesziel zählt: Tag ${S.streak.cur} geschafft!`,'Mama-Woche','chest');
+  const lv=SES.levelUps.slice(); SES.levelUps=[]; showLevelUps(lv,()=>showChests(renderHome));
+  return true;
+}
+function lateHint(){
+  if(META.role==='eltern') return;
+  const seen=META.lateSeen||'', n=(S.lateLog||[]).filter(x=>x.at>seen); if(!n.length) return;
+  META.lateSeen=n.map(x=>x.at).sort().pop(); metaSave();
+  const d=[...new Set(n.flatMap(x=>x.d))].filter(x=>x>=addDays(today(),-14)).sort(); if(!d.length) return;
+  setTimeout(()=>toast(`${d.map(fmtDate).join(', ')} ${d.length>1?'zählen':'zählt'} jetzt als geschafft.${S.streak.cur?` Deine Serie: ${S.streak.cur} Tage.`:''}`,'Nachgetragen','chest'),900);
+}
+function lateAttention(){
+  const l=(S.lateLog||[]).filter(x=>x.at&&x.at.slice(0,10)>=addDays(today(),-14)); if(!l.length) return '';
+  const d=[...new Set(l.flatMap(x=>x.d))].sort().map(fmtDate).join(', ');
+  return `Nachgetragen: ${d} als geschafft gewertet (am Handy geübt, Mama-Woche). Serie jetzt ${S.streak.cur}, Schilde ${S.streak.shields}. Kein Gold im Nachhinein.`;
+}
+
+/* ---------- W2/W3 Wiederholungen und Rückstand ---------- */
+/* heute wiederholt = Karten, die heute eine echte Wiederholung hatten (nicht neu, nicht „Gleich nochmal“, kein Üben) */
+function revToday(){ const t=today(); return Object.entries(S.cards).filter(([id,c])=>IDX[id]&&c.last===t&&c.intro!==t).length; }
+function dueStart(){ return getDue().length+revToday(); }
+function revGoal(){ return Math.min(goalRev(),dueStart()); }
+function newPaused(){ const m=S.settings.backlogMax; return m>0&&dueStart()>m; }
+function reviewTask(rec){
+  const n=revToday(), due=getDue().length, goal=revGoal(), ok=!!rec.done||(goal>0?n>=goal:(rec.typed||0)>0);
+  const meta=goal?`${Math.min(n,goal)} / ${goal} Wörter${n>=goal&&due?` · ${due} auf Vorrat`:''}`:(rec.typed?'erledigt':'nichts fällig');
+  return {id:'wc:review',src:'wc',title:'Vokabeln wiederholen',meta,icon:'gem',done:ok};
+}
+function homeWeekHTML(){
+  const box=x=>`<div class="small mt2" style="color:#fff;text-shadow:1px 1px 0 #000">${x}</div>`;
+  let h='';
+  if(isMama()) h+=box(`📱 Mama-Woche: Das Handy reicht, kein Heft nötig. Tagesziel: <b>${dayMin()} min</b>${IS_MOBILE?' (etwa eine Mini-Quest und eine Extra-Runde)':''}.`);
+  if(newPaused()&&getNew().length) h+=box(`⏸ Neue Wörter machen Pause, bis höchstens ${S.settings.backlogMax} Wiederholungen warten.`);
+  return h;
+}
+
+/* ---------- W4 Extra-Runde ---------- */
+function buildExtra(st){
+  const due=getDue().slice(0,10), pool=introduced().filter(id=>!due.includes(id)&&S.cards[id].last!==today());
+  const fill=due.length>=5?[]:shuffle(pool.length?pool:introduced().filter(id=>!due.includes(id))).slice(0,5-due.length);
+  st.push({k:'title',ic:'star',t:'EXTRA-RUNDE',sub:due.length?`Eine Grammatik-Runde und ${due.length} ${due.length>1?'fällige Wörter':'fälliges Wort'}.`:'Eine Grammatik-Runde und ein paar Wörter.'});
+  const plan=planGrammar(1); if(plan.length) st.push({k:'gr',sk:plan[0]});
+  const tasks=due.map(taskFor).concat(fill.map(id=>Object.assign(taskFor(id),{practice:true})));
+  if(tasks.length) chunk(tasks,5).forEach(c=>st.push({k:'typed',tasks:c,label:'Extra-Runde'}));
+}
+
+/* ---------- Elternzentrale ---------- */
+function mamaSetWeek(isM){
+  const mon=isoWeek(today()).from;
+  S.settings.mama={ref:isM?mon:addDays(mon,7),flip:{}};
+  lateApply(); save(); syncSoon(500);
+}
+function kwLabel(mon){ return `KW ${+isoWeek(mon).key.slice(-2)} (${fmtDate(mon)}–${fmtDate(addDays(mon,6))})`; }
+/* Einrichtung mit einem Tippen, solange der Rhythmus fehlt */
+function mamaAskHTML(){
+  const m=mamaCfg(); if(m.off||m.ref) return '';
+  return `<section class="pp mt"><div class="ph">Mama-Wochen einrichten</div><div class="pbody">
+    <div class="att orange"><span><b>${kwLabel(isoWeek(today()).from)}: Ist das eine Mama-Woche?</b><div class="small mut">Danach wechselt es alle 14 Tage. In Mama-Wochen entfällt die Heft-Regel, das Handy schließt den Tag ab (Ziel ${S.settings.mamaMin} min).</div></span></div>
+    <div class="row mt2"><button class="pbtn blue" data-mama="1">Ja, Mama-Woche</button><button class="pbtn" data-mama="0">Nein, Papa-Woche</button><button class="pbtn ghost" data-mama="off">Nicht nutzen</button></div></div></section>`;
+}
+function mamaAskBind(redraw){
+  $$('[data-mama]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.mama==='off'){ S.settings.mama={off:true}; save(); syncSoon(500); }
+    else { mamaSetWeek(b.dataset.mama==='1'); toast(`Mama-Wochen eingerichtet. Serie: ${S.streak.cur} Tage.`,'Gespeichert'); }
+    redraw();
+  });
+}
+function mamaSettingsHTML(){
+  const s=S.settings, mon=isoWeek(today()).from, on=mamaOn();
+  const weeks=on?Array.from({length:10},(_,i)=>addDays(mon,7*i)):[];
+  return `<div class="panel mt"><div class="label">Mama-Wochen</div>
+    <p class="mut small">In Mama-Wochen gilt die Heft-Regel nicht, das Handy schließt den Tag ab, und es gilt ein eigenes Tagesziel. Der Wechsel läuft alle 14 Tage; einzelne Wochen (Ferien) tauschst du durch Antippen.</p>
+    ${on?`<div class="row mt2" id="mamaWeeks" style="flex-wrap:wrap;gap:6px">${weeks.map(w=>`<button class="btn tiny ${isMama(w)?'blue':''}" data-mw="${w}">${kwLabel(w)}: ${isMama(w)?'Mama':'Papa'}${mamaCfg().flip&&mamaCfg().flip[w]?' ⇄':''}</button>`).join('')}</div>`:''}
+    <div class="row mt2"><span class="small">Rhythmus ${on?'neu setzen':'setzen'}: diese Woche ist</span><button class="btn tiny" data-mama="1">MAMA-WOCHE</button><button class="btn tiny" data-mama="0">PAPA-WOCHE</button>${on?'<button class="btn tiny" data-mama="off">NICHT NUTZEN</button>':''}</div>
+    <div class="formgrid mt2">
+      <span>Tagesziel in Mama-Wochen (Minuten)</span><input type="number" id="mMin" value="${s.mamaMin}" min="1" max="60" style="width:80px">
+      <span>Wiederholungen pro Tag</span><input type="number" id="mRev" value="${s.mamaRev}" min="5" max="80" style="width:80px">
+      <span>Grammatik-Aufgaben pro Tag</span><input type="number" id="mGr" value="${s.mamaGr}" min="0" max="40" style="width:80px">
+    </div></div>
+  <div class="panel mt"><div class="label">Rückstand</div>
+    <div class="formgrid mt2"><span>Neue Wörter pausieren ab</span><span><input type="number" id="mBack" value="${s.backlogMax}" min="0" max="300" style="width:80px"> <span class="mut small">fälligen Wiederholungen am Tag (0 = nie). Heute: ${dueStart()}</span></span></div>
+    <p class="mut small">Während der Pause geht der Platz an Wiederholungen: Mini-Quest ${s.miniReview+s.miniNew} statt ${s.miniReview}, PC-Mission bis zu ${s.maxReview+s.newPerDay} statt ${s.maxReview}.</p>
+    <button class="btn green tiny" id="mSave">SPEICHERN</button></div>`;
+}
+function mamaSettingsBind(redraw){
+  mamaAskBind(redraw);
+  $$('[data-mw]').forEach(b=>b.onclick=()=>{ const m=S.settings.mama, w=b.dataset.mw; m.flip=m.flip||{}; m.flip[w]=!m.flip[w]; lateApply(); save(); syncSoon(500); redraw(); });
+  $('#mSave').onclick=()=>{ const n=(id,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+$(id).value||0)));
+    Object.assign(S.settings,{mamaMin:n('#mMin',1,60),mamaRev:n('#mRev',5,80),mamaGr:n('#mGr',0,40),backlogMax:n('#mBack',0,300)}); lateApply(); save(); syncSoon(500); toast('Gespeichert'); redraw(); };
+}
+
 function v4Adopt(){
   tasksInit(); S.grammar.topicOverride=S.grammar.topicOverride||{};
   try{ nyInit(); }catch(e){ console.warn('nyInit',e); }
   try{ v43Adopt(); }catch(e){ console.warn('v43Adopt',e); }
+  try{ v44Init(); }catch(e){ console.warn('v44Init',e); }
   try{ gr4Init(); }catch(e){ console.warn('gr4Init',e); }
   if(REG().items&&REG().items.length&&Object.keys(IDX).length){ try{ dgMigrate(); }catch(e){ console.warn('dgMigrate',e); } }
 }
